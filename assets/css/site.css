@@ -397,6 +397,28 @@ body.nav-open .nav-burger span::after{ top:0; opacity:0; }
 .card-media a{ display:block; width:100%; height:100%; }
 .card-media img{ width:76%; margin:auto; object-fit:contain; transition:transform 420ms var(--ease); filter:drop-shadow(0 16px 24px rgba(0,0,0,.7)); }
 .card:hover .card-media img{ transform:scale(1.05) rotate(-1deg); }
+/* Bundle card: no re-used product photo */
+.card-media--bundle a{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+  width:100%; height:100%; position:relative;
+}
+.bundle-stack{ display:flex; align-items:center; gap:14px; }
+.bundle-chip{
+  font-family:var(--font-display,inherit); font-size:clamp(18px,2.4vw,26px); font-weight:800;
+  letter-spacing:.02em; text-transform:uppercase; color:var(--ink);
+  padding:10px 16px; border-radius:4px;
+  background:linear-gradient(168deg,#1d1e22,#0d0d10); border:1px solid rgba(214,172,72,.34);
+  box-shadow:0 14px 30px -18px rgba(0,0,0,.95);
+}
+.bundle-chip--night{ color:var(--gold-bright); border-color:var(--gold-deep); background:linear-gradient(168deg,#141518,#08080a); }
+.bundle-plus{ font-size:clamp(15px,1.8vw,20px); color:var(--gold); font-weight:700; }
+.bundle-note{
+  font-size:10px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-mute);
+}
+.card:hover .bundle-stack{ transform:scale(1.02); }
+.bundle-stack{ transition:transform 420ms var(--ease); }
+
 .card-badge{
   position:absolute; top:12px; left:12px; z-index:2;
   font-size:10px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
