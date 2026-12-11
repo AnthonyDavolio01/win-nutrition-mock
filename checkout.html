@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout — WIN Nutrition</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060607">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css"><link rel="icon" href="/assets/img/logo-mark.webp">
+<style>
+  .co-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(22px,4vw,56px);align-items:start;padding-block:clamp(24px,4vw,44px) 60px}
+  .co-form{display:flex;flex-direction:column;gap:22px}
+  .co-block{border:1px solid var(--line-strong);border-radius:var(--radius-lg);padding:clamp(18px,3vw,26px);background:rgba(255,255,255,.02)}
+  .co-block h2{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .co-num{width:22px;height:22px;border-radius:50%;background:var(--gold);color:#100e08;font-size:11px;display:grid;place-items:center;font-weight:800;letter-spacing:0}
+  .summary{border:1px solid var(--line-strong);border-radius:var(--radius-lg);background:#0b0c0e;padding:clamp(18px,3vw,24px);position:sticky;top:calc(var(--nav-h) + 20px)}
+  .sum-line{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-soft);padding-block:8px}
+  .sum-line--muted{font-size:12px;color:var(--ink-mute)}
+  .sum-total{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:10px;padding-top:14px;font-size:16px}
+  .sum-total b{font-family:var(--font-display);font-size:24px}
+  .co-item{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding-block:10px;border-bottom:1px solid var(--line);font-size:13px}
+  .co-item img{width:56px;height:56px;object-fit:contain;background:#0f1012;border-radius:5px;border:1px solid var(--line)}
+  .co-empty{color:var(--ink-mute);font-size:14px;padding-block:20px;text-align:center}
+  @media (max-width:980px){ .co-grid{grid-template-columns:1fr} .summary{position:static;order:-1} }
+</style>
+</head>
+<body>
+<header class="nav" style="border-bottom:1px solid var(--line)">
+  <div class="wrap wrap--wide nav-inner">
+    <a class="nav-logo" href="/" aria-label="WIN Nutrition home"><img src="/assets/img/logo-mark.webp" alt="WIN Nutrition"></a>
+    <span style="margin-left:auto;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)">Secure checkout</span>
+    <button class="cart-btn" data-open-cart aria-label="Open cart" style="margin-left:10px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count" data-empty="true">0</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="co-grid">
+    <div class="co-form">
+      <form data-checkout>
+        <div class="co-block">
+          <h2><span class="co-num">1</span> Contact</h2>
+          <label class="label" for="co-email">Email</label>
+          <input class="input" id="co-email" type="email" required autocomplete="email" placeholder="you@domain.com">
+          <p class="form-note" style="margin-top:8px">Order confirmation and tracking go here.</p>
+        </div>
+
+        <div class="co-block" style="margin-top:16px">
+          <h2><span class="co-num">2</span> Delivery</h2>
+          <div class="form-row">
+            <div><label class="label" for="co-first">First name</label><input class="input" id="co-first" required autocomplete="given-name"></div>
+            <div><label class="label" for="co-last">Last name</label><input class="input" id="co-last" required autocomplete="family-name"></div>
+          </div>
+          <div style="margin-top:14px"><label class="label" for="co-addr">Address</label><input class="input" id="co-addr" required autocomplete="street-address"></div>
+          <div class="form-row" style="margin-top:14px">
+            <div><label class="label" for="co-city">City</label><input class="input" id="co-city" required autocomplete="address-level2"></div>
+            <div><label class="label" for="co-zip">ZIP</label><input class="input" id="co-zip" required autocomplete="postal-code" inputmode="numeric" placeholder="00000" pattern="[0-9]{5}(-[0-9]{4})?"></div>
+          </div>
+          <div style="margin-top:14px"><label class="label" for="co-state">State</label>
+            <select class="select" id="co-state" style="width:100%" required>
+              <option value="">Select…</option>
+              <option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="co-block" style="margin-top:16px">
+          <h2><span class="co-num">3</span> Payment</h2>
+          <p style="font-size:12px;color:var(--ink-mute);margin-bottom:14px">Demo checkout — no card is charged. In production this is Shopify Checkout / Stripe.</p>
+          <label class="label" for="co-card">Card number</label>
+          <input class="input" id="co-card" inputmode="numeric" placeholder="4242 4242 4242 4242" autocomplete="cc-number">
+          <div class="form-row" style="margin-top:14px">
+            <div><label class="label" for="co-exp">Expiry</label><input class="input" id="co-exp" placeholder="MM/YY" autocomplete="cc-exp"></div>
+            <div><label class="label" for="co-cvc">CVC</label><input class="input" id="co-cvc" inputmode="numeric" placeholder="123" autocomplete="cc-csc"></div>
+          </div>
+          <button class="btn btn--gold btn--block" type="submit" style="margin-top:20px;min-height:58px;font-size:16px">Place order — <span data-co-total>$0.00</span> <span class="arrow">→</span></button>
+          <p class="form-note" style="text-align:center;margin-top:12px">By placing this order you agree to the Terms and Privacy policy.</p>
+          <p class="form-ok" data-checkout-ok hidden style="text-align:center;margin-top:12px">Order placed. Confirmation is on its way to your email.</p>
+        </div>
+      </form>
+    </div>
+
+    <aside class="summary" aria-label="Order summary">
+      <h2 style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:16px">Order summary</h2>
+      <div id="co-items"><p class="co-empty">Your cart is empty.<br><a href="/shop.html" style="color:var(--gold-bright)">Browse products →</a></p></div>
+      <div class="sum-line"><span>Subtotal</span><span data-sub2>$0.00</span></div>
+      <div class="sum-line" id="ship-line"><span>Shipping</span><span data-ship>—</span></div>
+      <div class="sum-line sum-line--muted"><span>Estimated tax</span><span>Added at payment</span></div>
+      <div class="sum-total"><span>Total</span><b data-total>$0.00</b></div>
+      <p class="drawer-note" style="margin-top:14px">Free shipping over $50 · 30-day money-back guarantee</p>
+    </aside>
+  </div>
+</main>
+
+<footer class="footer" style="padding-block:26px">
+  <div class="wrap"><p style="font-size:12px;color:var(--ink-mute);text-align:center">© 2026 WIN Nutrition · support@winnutrition.us</p></div>
+</footer>
+
+<script type="module">
+import { PRODUCTS } from "/assets/js/products.js";
+import { money, read, total, remove } from "/assets/js/store.js";
+
+const items = read();
+const box = document.getElementById("co-items");
+const SHIP_FLAT = 5.95, SHIP_FREE = 50;
+
+function draw() {
+  const items = read();
+  const sub = items.reduce((s, i) => s + i.price * i.qty, 0);
+  box.innerHTML = items.length ? items.map((i) => {
+    const p = PRODUCTS[i.id];
+    const plan = i.plan === "sub" ? `Auto-ship every ${i.freq} days` : "One-time";
+    return `<div class="co-item">
+      <img src="${p.images[0].src}" alt="${p.name}">
+      <div><div style="font-weight:600">${p.name}</div><div style="font-size:11px;color:var(--ink-mute)">${plan} · qty ${i.qty}</div></div>
+      <div style="font-weight:700">${money(i.price * i.qty)}</div>
+    </div>`;
+  }).join("") : `<p class="co-empty">Your cart is empty.<br><a href="/shop.html" style="color:var(--gold-bright)">Browse products →</a></p>`;
+
+  const ship = sub === 0 ? 0 : sub >= SHIP_FREE ? 0 : SHIP_FLAT;
+  document.querySelector("[data-sub2]").textContent = money(sub);
+  document.querySelector("[data-ship]").textContent = sub === 0 ? "—" : ship === 0 ? "Free" : money(ship);
+  document.querySelector("[data-total]").textContent = money(sub + ship);
+  document.querySelector("[data-co-total]").textContent = money(sub + ship);
+}
+draw();
+document.addEventListener("cart:change", draw);
+
+document.querySelector("[data-checkout]").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = e.currentTarget;
+  if (!f.checkValidity()) { f.reportValidity(); return; }
+  if (!read().length) return;
+  document.querySelector("[data-checkout-ok]").hidden = false;
+  const btn = f.querySelector("button[type=submit]");
+  btn.textContent = "Order placed ✓"; btn.disabled = true;
+  localStorage.setItem("win.cart.v1", "[]");
+  document.dispatchEvent(new CustomEvent("cart:change", { detail: [] }));
+  draw();
+});
+</script>
+<script type="module" src="/assets/js/store.js"></script>
+</body>
+</html>
