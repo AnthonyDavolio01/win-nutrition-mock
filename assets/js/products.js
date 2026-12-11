@@ -7,8 +7,8 @@ export const PRODUCTS = {
     id: "crashout-energy",
     sku: "win-crashout-1",
     name: "Crashout Energy",
-    kicker: "Nootropic pre-workout",
-    tagline: "Clean energy, calm focus, no crash.",
+    kicker: "Pre-workout powder",
+    tagline: "Fizzy pomegranate pre-workout",
     price: 39.99,
     subscriptionPrice: 39.99,
     servings: 25,
@@ -16,8 +16,8 @@ export const PRODUCTS = {
     format: "Powder · 9 g scoop",
     caffeine: "125 mg",
     badge: "Best seller",
-    blurb: "A pomegranate effervescent powder built around 125 mg of caffeine plus theanine and citicoline — the kind of focus that holds for a whole session instead of spiking and dropping.",
-    cardBlurb: "125 mg caffeine, 200 mg L-theanine, citicoline. Focus you can hold.",
+    blurb: "Stir a scoop into cold water and it fizzes. You’ll taste pomegranate and hibiscus, with a little sweetness from stevia and monk fruit.",
+    cardBlurb: "Each scoop has 125 mg of caffeine anhydrous, 200 mg of L-theanine and 100 mg of citicoline.",
     images: [
       { src: "/assets/img/crashout-1.webp", alt: "Crashout Energy tub, front label" },
       { src: "/assets/img/crashout-2.webp", alt: "Crashout Energy supplement facts panel" },
@@ -25,10 +25,10 @@ export const PRODUCTS = {
     ],
     rating: { value: 4.8, count: 214 },
     highlights: [
-      "125 mg caffeine anhydrous + guarana + yerba mate",
-      "200 mg L-theanine to smooth the edge",
-      "100 mg citicoline for focus",
-      "Zero sugar — stevia + monk fruit",
+      "125 mg of caffeine anhydrous, plus guarana and yerba mate",
+      "200 mg of L-theanine",
+      "100 mg of citicoline",
+      "Sugar-free, sweetened with stevia and monk fruit",
       "25 servings per tub"
     ],
     panel: [
@@ -51,15 +51,15 @@ export const PRODUCTS = {
     directions: "Mix 1 scoop (9 g) with 10–12 oz of cold water. One scoop is a full serving; do not exceed two in 24 hours.",
     warning: "Contains about 125 mg caffeine per serving — roughly one and a half cups of coffee. Not for children, people who are pregnant or nursing, or anyone sensitive to caffeine. Not for use within six hours of bedtime.",
     claims: [
-      "Supports energy, metabolism and mental focus.",
-      "Formulated in the USA. Premium ingredients."
+      "Supports energy, metabolism and focus.",
+      "We developed Crashout in the USA."
     ],
     ingredients: "Citric acid, malic acid, sodium bicarbonate, magnesium carbonate, pomegranate flavour, hibiscus flavour, pomegranate powder, acai powder, hibiscus powder, stevia extract (98% Reb A), monk fruit extract, silicon dioxide.",
     faqs: [
-      ["Will this make me jittery?", "L-theanine at 200 mg is dosed specifically to blunt the peripheral jitter of caffeine while keeping the alertness. Most people describe it as 'clean' rather than 'buzzy'."],
-      ["How many calories?", "Around 30 calories per serving. Sweetened with stevia and monk fruit — no sugar, no sucralose."],
-      ["When should I take it?", "20–30 minutes before training or a work block. Avoid inside six hours of bed given the caffeine load."],
-      ["Does it contain creatine?", "No. Crashout is a nootropic energy blend, not a strength formula."]
+      ["Will I feel jittery?", "You might. Each scoop has 200 mg of L-theanine alongside the caffeine. If you’re sensitive to caffeine, don’t take Crashout."],
+      ["How many calories are in a scoop?", "About 30. We use stevia and monk fruit instead of sugar or sucralose."],
+      ["When should I drink it?", "Allow 20–30 minutes before your workout or work session. Avoid Crashout within six hours of bedtime."],
+      ["Does Crashout contain creatine?", "No. We leave creatine out of Crashout."]
     ]
   },
 
@@ -67,8 +67,8 @@ export const PRODUCTS = {
     id: "nuked-sleep",
     sku: "win-nuked-1",
     name: "Nuked Sleep Support",
-    kicker: "Nightly recovery",
-    tagline: "Quiet the noise. Go out cold.",
+    kicker: "Sleep support",
+    tagline: "One capsule before bed",
     price: 19.99,
     subscriptionPrice: 19.99,
     servings: 30,
@@ -76,17 +76,17 @@ export const PRODUCTS = {
     format: "Capsule · 30 count",
     caffeine: "—",
     badge: "New",
-    blurb: "GABA, magnesium glycinate and melatonin in one capsule — a nightly stack for people who lie awake running a list instead of sleeping.",
-    cardBlurb: "GABA, magnesium glycinate and melatonin. For nights that won't switch off.",
+    blurb: "Nuked combines 3 mg of melatonin with GABA, magnesium glycinate and L-theanine in one vegan capsule. A bottle lasts 30 nights.",
+    cardBlurb: "Each vegan capsule contains 3 mg of melatonin, GABA, L-theanine and magnesium glycinate.",
     images: [
       { src: "/assets/img/nuked-1.webp", alt: "Nuked Sleep Support jar, front label" }
     ],
     rating: { value: 4.6, count: 88 },
     highlights: [
-      "GABA + magnesium glycinate + melatonin",
-      "30 vegan capsules, one per night",
-      "No next-day fog",
-      "No habit-forming ingredients"
+      "3 mg of melatonin per capsule",
+      "500 mg of GABA and 100 mg of L-theanine",
+      "200 mg of magnesium as glycinate",
+      "30 vegan capsules per bottle"
     ],
     panel: [
       ["GABA", "500 mg", "†"],
@@ -97,15 +97,15 @@ export const PRODUCTS = {
     directions: "Take one capsule 30–45 minutes before bed. Do not exceed one capsule in 24 hours.",
     warning: "Melatonin may cause drowsiness. Do not drive or operate machinery after taking. Not for children, or people who are pregnant or nursing.",
     claims: [
-      "Supports restful sleep and a calm nightly wind-down.",
-      "Vegan capsules. Formulated in the USA."
+      "Supports restful sleep.",
+      "We developed Nuked in the USA and use vegan capsules."
     ],
     ingredients: "Hypromellose (vegan capsule), magnesium stearate, silicon dioxide.",
     faqs: [
-      ["Will I feel groggy in the morning?", "Magnesium glycinate and GABA are dosed to wind down rather than knock out. Most people report waking without fog."],
-      ["Is 3 mg melatonin enough?", "3 mg is the low end of the research range and is deliberately chosen to avoid the hungover next-morning effect the 10 mg products produce for a lot of people."],
-      ["Can I take it with Crashout?", "Yes, but leave at least six hours between them — the caffeine half-life is roughly 5–6 hours."],
-      ["Is it habit forming?", "None of the three actives is habit forming. Melatonin is a rhythm signal, not a sedative."]
+      ["Could I feel groggy the next morning?", "You might. Melatonin can cause drowsiness. Don’t drive or operate machinery after taking Nuked."],
+      ["Why 3 mg of melatonin?", "We wanted a lower dose than 10 mg because we worried about morning grogginess. Stick to one capsule in 24 hours."],
+      ["Can I use Crashout and Nuked on the same day?", "Keep them at least six hours apart. Avoid Crashout within six hours of bedtime. If you’re unsure about using both, ask your healthcare provider."],
+      ["Can I take a second capsule if I’m still awake?", "No. The limit is one capsule in 24 hours."]
     ]
   }
 };

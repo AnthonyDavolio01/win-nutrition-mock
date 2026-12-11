@@ -5,7 +5,7 @@
   "name": "WIN Nutrition",
   "alternateName": "WIN",
   "url": "https://winnutrition.us",
-  "description": "WIN Nutrition makes focused, honestly-dosed supplements for people who do not have time to crash. Built by World Independent News.",
+  "description": "WIN Nutrition is part of World Independent News, founded by Owen Shroyer.",
   "parentOrganization": { "@type": "Organization", "name": "World Independent News", "founder": { "@type": "Person", "name": "Owen Shroyer" } },
   "logo": "https://winnutrition.us/assets/img/logo-mark.webp",
   "email": "support@winnutrition.us",

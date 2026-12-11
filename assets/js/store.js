@@ -84,7 +84,7 @@ function buildDrawer() {
     <div class="drawer-foot">
       <div class="drawer-sub"><span>Subtotal</span><b data-subtotal>$0.00</b></div>
       <a class="btn btn--gold btn--block" href="/checkout.html">Checkout <span class="arrow">→</span></a>
-      <p class="drawer-note">Free shipping over $50 · 30-day money-back guarantee</p>
+      <p class="drawer-note">Free US shipping on $50+ · 30-day money-back guarantee</p>
     </div>`;
   document.body.append(mask, d);
   mask.addEventListener("click", closeDrawer);
@@ -108,7 +108,7 @@ function renderDrawer() {
   const items = read();
   const body = d.querySelector(".drawer-body");
   if (!items.length) {
-    body.innerHTML = `<p class="drawer-empty">Nothing here yet.<br><a href="/shop.html" style="color:var(--gold-bright)">Browse the two products →</a></p>`;
+    body.innerHTML = `<p class="drawer-empty">Your cart is empty.<br><a href="/shop.html" style="color:var(--gold-bright)">Shop WIN Nutrition →</a></p>`;
   } else {
     body.innerHTML = items.map((i) => {
       const p = PRODUCTS[i.id];
@@ -247,9 +247,9 @@ document.querySelectorAll("[data-form]").forEach((f) => {
     const ok = f.querySelector("[data-form-ok]");
     if (ok) { ok.hidden = false; }
     const btn = f.querySelector("button[type=submit]");
-    if (btn) { btn.textContent = "You're in ✓"; btn.disabled = true; }
+    if (btn) { btn.textContent = "Preview complete"; btn.disabled = true; }
     if (email) email.value = "";
-    toast("Saved — check your inbox");
+    toast("Demo only. Nothing was sent.");
   });
 });
 

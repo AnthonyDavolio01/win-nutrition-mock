@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Product — WIN Nutrition</title>
-<meta name="description" content="Honestly-dosed energy and sleep formulas from WIN Nutrition. Free US shipping over $50. 30-day money-back guarantee.">
+<meta name="description" content="Check ingredients, serving sizes and prices for Crashout Energy and Nuked Sleep Support.">
 <meta name="theme-color" content="#060607">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 </head>
 <body>
 
-<div class="announce">Free US shipping over $50 · 30-day money-back guarantee · Ships in 1–2 business days</div>
+<div class="announce">Free US shipping on $50+ · 30-day money-back guarantee · Ships in 1–2 business days</div>
 
 <header class="nav">
   <div class="wrap wrap--wide nav-inner">
@@ -76,8 +76,8 @@
           <input type="radio" name="plan" value="sub" checked>
           <span class="radio" aria-hidden="true"></span>
           <span>
-            <span class="plan-label">Auto-ship &amp; skip the reorder <span class="pill">Same price</span></span>
-            <span class="plan-sub" id="sub-sub">Auto-ship, paid monthly, cancel anytime. Free shipping every time.</span>
+            <span class="plan-label">Automatic refills <span class="pill">Same price</span></span>
+            <span class="plan-sub" id="sub-sub">Choose how often you want a refill. Skip a delivery or cancel anytime.</span>
           </span>
           <span class="plan-price" id="sub-price">$0.00<small>/ delivery</small></span>
         </label>
@@ -87,7 +87,7 @@
           <span class="radio" aria-hidden="true"></span>
           <span>
             <span class="plan-label">One-time purchase</span>
-            <span class="plan-sub">A single tub. No commitment.</span>
+            <span class="plan-sub">We’ll send this order once.</span>
           </span>
           <span class="plan-price" id="once-price">$0.00<small>once</small></span>
         </label>
@@ -110,7 +110,7 @@
           <div class="pdp-reassure">
             <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Free US shipping $50+</span>
             <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>30-day refund</span>
-            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Secure checkout</span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Demo checkout</span>
           </div>
         </div>
       </div>
@@ -165,7 +165,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <img src="/assets/img/logo-mark.webp" alt="WIN Nutrition">
-        <p>Honestly-dosed supplements built by World Independent News, founded by Owen Shroyer.</p>
+        <p>WIN Nutrition is part of World Independent News, founded by Owen Shroyer.</p>
       </div>
       <div><h4>Shop</h4><ul><li><a href="/shop.html">All products</a></li><li><a href="/product.html?id=crashout-energy">Crashout Energy</a></li><li><a href="/product.html?id=nuked-sleep">Nuked Sleep Support</a></li></ul></div>
       <div><h4>Help</h4><ul><li><a href="/support.html">Support &amp; FAQ</a></li><li><a href="/support.html#shipping">Shipping</a></li><li><a href="/support.html#returns">Returns</a></li><li><a href="/support.html#contact">Contact us</a></li></ul></div>
@@ -204,15 +204,15 @@ document.getElementById("pdp-rating").innerHTML =
 document.getElementById("sub-price").innerHTML = `${money(p.subscriptionPrice)}<small>/ delivery</small>`;
 document.getElementById("once-price").innerHTML = `${money(p.price)}<small>once</small>`;
 document.getElementById("sub-sub").textContent =
-  `Auto-ship every 45 days, paid ${money(p.subscriptionPrice)} each time. Cancel or skip anytime. Free shipping every delivery.`;
+  `${money(p.subscriptionPrice)} per refill every 45 days. Skip a delivery or cancel anytime.`;
 
 document.getElementById("pdp-highlights").innerHTML =
   `<ul>${p.highlights.map((h) => `<li>${h}</li>`).join("")}</ul>
-   <p style="margin-top:14px">${p.format} · ${p.flavor}${p.caffeine !== "—" ? " · " + p.caffeine + " caffeine" : ""}</p>`;
+   <p style="margin-top:14px">${p.format} · ${p.flavor}${p.caffeine !== "—" ? " · " + p.caffeine + " caffeine anhydrous" : ""}</p>`;
 
 document.getElementById("pdp-panel").innerHTML =
-  `<p style="color:var(--ink-mute);font-size:12px">Serving size — ${p.format}</p>
-   <table><thead><tr><th>Amount per serving</th><th>Amount</th><th>%DV</th></tr></thead>
+  `<p style="color:var(--ink-mute);font-size:12px">${p.format}</p>
+   <table><thead><tr><th>Ingredient</th><th>Per serving</th><th>%DV</th></tr></thead>
    <tbody>${p.panel.map(([n, a, dv]) => `<tr><td>${n}</td><td>${a}</td><td>${dv}</td></tr>`).join("")}</tbody></table>
    <p style="font-size:12px;color:var(--ink-mute);margin-top:6px">† Daily value not established.</p>
    <p style="font-size:12px;color:var(--ink-mute)"><b style="color:var(--ink-soft)">Other ingredients:</b> ${p.ingredients}</p>`;
@@ -310,8 +310,8 @@ function sync() {
     const lbl = { 30: "30 days", 45: "45 days", 60: "60 days" }[freqSel.value];
     const narrow = matchMedia("(max-width: 760px)").matches;
     document.getElementById("sub-sub").textContent = narrow
-      ? `Auto-ships every ${lbl}. Cancel anytime.`
-      : `Auto-ship every ${lbl}, paid ${money(p.subscriptionPrice)} each time. Cancel or skip anytime. Free shipping every delivery.`;
+      ? `Every ${lbl}. Skip or cancel anytime.`
+      : `${money(p.subscriptionPrice)} per refill every ${lbl}. Skip a delivery or cancel anytime.`;
   }
 }
 scope.querySelectorAll("input[name=plan]").forEach((r) => r.addEventListener("change", sync));

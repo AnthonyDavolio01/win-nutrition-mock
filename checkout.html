@@ -30,7 +30,7 @@
 <header class="nav" style="border-bottom:1px solid var(--line)">
   <div class="wrap wrap--wide nav-inner">
     <a class="nav-logo" href="/" aria-label="WIN Nutrition home"><img src="/assets/img/logo-mark.webp" alt="WIN Nutrition"></a>
-    <span style="margin-left:auto;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)">Secure checkout</span>
+    <span style="margin-left:auto;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)">Demo checkout</span>
     <button class="cart-btn" data-open-cart aria-label="Open cart" style="margin-left:10px">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
       <span class="cart-count" data-empty="true">0</span>
@@ -46,7 +46,7 @@
           <h2><span class="co-num">1</span> Contact</h2>
           <label class="label" for="co-email">Email</label>
           <input class="input" id="co-email" type="email" required autocomplete="email" placeholder="you@domain.com">
-          <p class="form-note" style="margin-top:8px">Order confirmation and tracking go here.</p>
+          <p class="form-note" style="margin-top:8px">Use a sample email address. This demo won’t send a receipt or tracking link.</p>
         </div>
 
         <div class="co-block" style="margin-top:16px">
@@ -70,16 +70,16 @@
 
         <div class="co-block" style="margin-top:16px">
           <h2><span class="co-num">3</span> Payment</h2>
-          <p style="font-size:12px;color:var(--ink-mute);margin-bottom:14px">Demo checkout — no card is charged. In production this is Shopify Checkout / Stripe.</p>
+          <p style="font-size:12px;color:var(--ink-mute);margin-bottom:14px">Leave the card fields blank. This demo won’t charge you or place an order.</p>
           <label class="label" for="co-card">Card number</label>
           <input class="input" id="co-card" inputmode="numeric" placeholder="4242 4242 4242 4242" autocomplete="cc-number">
           <div class="form-row" style="margin-top:14px">
-            <div><label class="label" for="co-exp">Expiry</label><input class="input" id="co-exp" placeholder="MM/YY" autocomplete="cc-exp"></div>
+            <div><label class="label" for="co-exp">Expiration</label><input class="input" id="co-exp" placeholder="MM/YY" autocomplete="cc-exp"></div>
             <div><label class="label" for="co-cvc">CVC</label><input class="input" id="co-cvc" inputmode="numeric" placeholder="123" autocomplete="cc-csc"></div>
           </div>
-          <button class="btn btn--gold btn--block" type="submit" style="margin-top:20px;min-height:58px;font-size:16px">Place order — <span data-co-total>$0.00</span> <span class="arrow">→</span></button>
-          <p class="form-note" style="text-align:center;margin-top:12px">By placing this order you agree to the Terms and Privacy policy.</p>
-          <p class="form-ok" data-checkout-ok hidden style="text-align:center;margin-top:12px">Order placed. Confirmation is on its way to your email.</p>
+          <button class="btn btn--gold btn--block" type="submit" style="margin-top:20px;min-height:58px;font-size:16px">Finish demo · <span data-co-total>$0.00</span> <span class="arrow">→</span></button>
+          <p class="form-note" style="text-align:center;margin-top:12px">For real purchases, placing an order means you agree to the Terms and Privacy Policy.</p>
+          <p class="form-ok" data-checkout-ok hidden style="text-align:center;margin-top:12px">Preview complete. We didn’t place an order, charge a card or send an email.</p>
         </div>
       </form>
     </div>
@@ -89,9 +89,9 @@
       <div id="co-items"><p class="co-empty">Your cart is empty.<br><a href="/shop.html" style="color:var(--gold-bright)">Browse products →</a></p></div>
       <div class="sum-line"><span>Subtotal</span><span data-sub2>$0.00</span></div>
       <div class="sum-line" id="ship-line"><span>Shipping</span><span data-ship>—</span></div>
-      <div class="sum-line sum-line--muted"><span>Estimated tax</span><span>Added at payment</span></div>
+      <div class="sum-line sum-line--muted"><span>Estimated tax</span><span>Not included in demo</span></div>
       <div class="sum-total"><span>Total</span><b data-total>$0.00</b></div>
-      <p class="drawer-note" style="margin-top:14px">Free shipping over $50 · 30-day money-back guarantee</p>
+      <p class="drawer-note" style="margin-top:14px">Free US shipping on $50+ · 30-day money-back guarantee</p>
     </aside>
   </div>
 </main>
@@ -137,7 +137,7 @@ document.querySelector("[data-checkout]").addEventListener("submit", (e) => {
   if (!read().length) return;
   document.querySelector("[data-checkout-ok]").hidden = false;
   const btn = f.querySelector("button[type=submit]");
-  btn.textContent = "Order placed ✓"; btn.disabled = true;
+  btn.textContent = "Preview complete"; btn.disabled = true;
   localStorage.setItem("win.cart.v1", "[]");
   document.dispatchEvent(new CustomEvent("cart:change", { detail: [] }));
   draw();
