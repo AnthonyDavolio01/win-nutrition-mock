@@ -293,11 +293,13 @@ if (film) {
     setIcon();
   });
 
-  // load the heavier source lazily so the page's first paint stays fast
+  // hero film loads eagerly; the idle upgrade only applies to the lazily-preloaded variant
   if (film.preload === "metadata") {
     const start = () => { film.preload = "auto"; film.load(); };
     if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 2500 });
     else setTimeout(start, 1200);
+  } else {
+    film.play().catch(() => {});
   }
 }
 

@@ -49,54 +49,12 @@
   </div>
 </header>
 
-<!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <span class="hero-badge"><span class="dot"></span>Two products. Both dosed for adults who work.</span>
-      <h1><span class="line-1">Clean energy.</span><span class="line-2 gold-text">Quiet nights.</span></h1>
-      <p class="hero-sub">Most energy products spike you and drop you. Most sleep aids leave you foggy. <strong>WIN Nutrition</strong> is two formulas built to do the opposite — one for the hours you need to perform, one for the hours you need to switch off.</p>
-      <div class="hero-cta">
-        <button class="btn btn--gold" data-quick-add="crashout-energy">Add Crashout — $39.99 <span class="arrow">→</span></button>
-        <a class="btn btn--ghost" href="/shop.html">See both products</a>
-      </div>
-      <div class="hero-trust">
-        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Free shipping over $50</span>
-        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>30-day refund, no questions</span>
-        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Ships from USA</span>
-      </div>
-    </div>
-
-    <div class="hero-visual">
-      <div class="glow" aria-hidden="true"></div>
-      <div class="hero-product" data-plan-scope>
-        <div class="hero-product-img">
-          <span class="tag">Best seller</span>
-          <img src="/assets/img/crashout-1.webp" alt="Crashout Energy tub" width="650" height="894">
-        </div>
-        <div class="hero-product-row">
-          <div>
-            <div class="hero-product-name">Crashout Energy</div>
-            <div class="hero-product-meta">Pomegranate · 25 servings · 125 mg caffeine</div>
-          </div>
-          <div class="hero-price">$39.99<small>one-time</small></div>
-        </div>
-        <div class="quick">
-          <label><input type="checkbox" data-quick-sub style="accent-color:var(--gold);width:22px;height:22px;flex:0 0 auto"> Auto-ship it monthly</label>
-          <span style="color:var(--gold-bright);font-weight:600">Same $39.99 · cancel anytime</span>
-        </div>
-        <button class="btn btn--gold btn--block" data-quick-add="crashout-energy">Add to cart <span class="arrow">→</span></button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CRASHOUT FILM BAND ============ -->
-<section class="film" id="film" aria-label="Crashout Energy">
+<!-- ============ HERO — CRASHOUT FILM ============ -->
+<section class="film film--hero" id="film" aria-label="Crashout Energy">
   <div class="film-frame">
     <video class="film-video" id="crashout-film"
            poster="/assets/video/hero-poster.jpg"
-           muted loop playsinline preload="metadata"
+           autoplay muted loop playsinline preload="auto"
            width="1280" height="853" aria-label="Crashout Energy tub on a tyre beside a glass of pomegranate and hibiscus, with a checkered flag">
       <source src="/assets/video/hero-720.webm" type="video/webm">
       <source src="/assets/video/hero-720.mp4" type="video/mp4">
@@ -104,10 +62,9 @@
 
     <div class="film-scrim" aria-hidden="true"></div>
 
-    <div class="film-overlay">
+    <div class="film-overlay film-overlay--hero">
       <span class="eyebrow eyebrow--left">Pomegranate + hibiscus</span>
-      <h2>One scoop.<br><span class="gold-text">Ten to twelve ounces.</span></h2>
-      <p>Crashout isn't a stack of ten things you can't pronounce. It's a fruit, a flower, and a dose you can read off the tub &mdash; mixed cold, in about four seconds.</p>
+      <h1 class="film-hero-title"><span class="gold-text">Crashout Energy</span></h1>
       <div class="film-cta">
         <button class="btn btn--gold" data-quick-add="crashout-energy">Add Crashout — $39.99 <span class="arrow">→</span></button>
         <a class="btn btn--ghost" href="/product.html?id=crashout-energy">Full formula</a>
