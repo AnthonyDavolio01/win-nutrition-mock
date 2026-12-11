@@ -84,7 +84,7 @@ function buildDrawer() {
     <div class="drawer-foot">
       <div class="drawer-sub"><span>Subtotal</span><b data-subtotal>$0.00</b></div>
       <a class="btn btn--gold btn--block" href="/checkout.html">Checkout <span class="arrow">→</span></a>
-      <p class="drawer-note">Free shipping over $50 · 30-day money-back guarantee</p>
+      <p class="drawer-note">Free shipping over $50</p>
     </div>`;
   document.body.append(mask, d);
   mask.addEventListener("click", closeDrawer);
@@ -108,7 +108,7 @@ function renderDrawer() {
   const items = read();
   const body = d.querySelector(".drawer-body");
   if (!items.length) {
-    body.innerHTML = `<p class="drawer-empty">Nothing here yet.<br><a href="/shop.html" style="color:var(--gold-bright)">Browse the two products →</a></p>`;
+    body.innerHTML = `<p class="drawer-empty">Nothing here yet.<br><a href="/shop.html" style="color:var(--gold-bright)">Browse the shop →</a></p>`;
   } else {
     body.innerHTML = items.map((i) => {
       const p = PRODUCTS[i.id];
@@ -172,8 +172,11 @@ document.addEventListener("click", (e) => {
    because it needs the product id, which is only known after the page resolves
    ?id=. So store.js binds NOTHING here — doing both double-adds every item. */
 
-/* ---------------- gallery ---------------- */
-document.querySelectorAll("[data-gallery]").forEach((g) => {
+/* ---------------- gallery ----------------------------------------------
+   NOTE: product.html builds its gallery from ?id= in its own inline module and
+   binds its own listeners, then marks the gallery data-page-owned. Skip those
+   here or every dot/thumb/arrow gets two handlers and the slide index jumps by 2. */
+document.querySelectorAll("[data-gallery]:not([data-page-owned])").forEach((g) => {
   const track = g.querySelector(".g-track");
   const slides = [...g.querySelectorAll(".g-slide")];
   const dots = [...g.querySelectorAll(".g-dot")];

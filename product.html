@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Product — WIN Nutrition</title>
-<meta name="description" content="Honestly-dosed energy and sleep formulas from WIN Nutrition. Free US shipping over $50. 30-day money-back guarantee.">
+<meta name="description" content="Honestly-dosed energy and sleep formulas from WIN Nutrition. Free US shipping over $50.">
 <meta name="theme-color" content="#060607">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 </head>
 <body>
 
-<div class="announce">Free US shipping over $50 · 30-day money-back guarantee · Ships in 1–2 business days</div>
+<div class="announce">Free US shipping over $50</div>
 
 <header class="nav">
   <div class="wrap wrap--wide nav-inner">
@@ -109,7 +109,7 @@
           <button class="btn btn--gold btn--block" data-pdp-add>Add to cart — <span data-dynamic-price>$0.00</span> <span class="arrow">→</span></button>
           <div class="pdp-reassure">
             <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Free US shipping $50+</span>
-            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>30-day refund</span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Empty-tub friendly</span>
             <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Secure checkout</span>
           </div>
         </div>
@@ -194,7 +194,16 @@ document.getElementById("pdp-kicker").textContent = p.kicker;
 document.getElementById("pdp-title").textContent = p.name;
 document.getElementById("pdp-lede").textContent = p.blurb;
 document.getElementById("pdp-price").textContent = money(p.price);
-document.getElementById("pdp-per").textContent = `${p.servings} servings · ${money(p.price / p.servings)} per serving`;
+document.getElementById("pdp-per").textContent = p.included
+  ? `${p.included.length} products · ${money(p.price / p.included.length)} per product`
+  : `${p.servings} servings · ${money(p.price / p.servings)} per serving`;
+/* bundles carry a compare-at price — show what the two tubs cost separately */
+if (p.compareAt) {
+  const old = document.createElement("span");
+  old.className = "pdp-price-old";
+  old.textContent = money(p.compareAt);
+  document.getElementById("pdp-price").after(old);
+}
 
 const stars = "★★★★★";
 document.getElementById("pdp-rating").innerHTML =
@@ -245,7 +254,7 @@ document.getElementById("g-dots").innerHTML = p.images.map((i, n) =>
 document.getElementById("g-thumbs").innerHTML = p.images.map((i, n) =>
   `<button class="g-thumb" aria-selected="${n === 0}" aria-label="${i.alt}"><img src="${i.src}" alt=""></button>`).join("");
 
-/* --- re-init gallery listeners (store.js ran before this markup existed) --- */
+/* --- re-init gallery listeners (store.js runs after this module and skips [data-page-owned]) --- */
 const g = document.querySelector("[data-gallery]");
 const slides = [...g.querySelectorAll(".g-slide")];
 const dots = [...g.querySelectorAll(".g-dot")];
@@ -259,11 +268,18 @@ const go = (n) => {
   dots.forEach((d, i) => d.setAttribute("aria-selected", String(i === idx)));
   thumbs.forEach((d, i) => d.setAttribute("aria-selected", String(i === idx)));
 };
-if (slides.length < 2) { prev.hidden = true; next.hidden = true; }
-prev.addEventListener("click", () => go(idx - 1));
-next.addEventListener("click", () => go(idx + 1));
-dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
-thumbs.forEach((d, i) => d.addEventListener("click", () => { go(i); d.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); }));
+/* One-image products: no carousel furniture — the thumb strip and dots would just
+   repeat the main image (on desktop the single thumb stretched to full width). */
+if (slides.length < 2) {
+  prev.hidden = true; next.hidden = true;
+  g.dataset.single = "1";
+} else {
+  prev.addEventListener("click", () => go(idx - 1));
+  next.addEventListener("click", () => go(idx + 1));
+  dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
+  thumbs.forEach((d, i) => d.addEventListener("click", () => { go(i); d.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); }));
+}
+g.dataset.pageOwned = "1";
 
 let sx = null, sy = null, drag = false;
 const main = g.querySelector(".g-main");

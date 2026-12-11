@@ -619,6 +619,9 @@ body.nav-open .nav-burger span::after{ top:0; opacity:0; }
 .g-thumb img{ width:100%; height:100%; object-fit:contain; }
 .g-thumb[aria-selected="true"]{ border-color:var(--gold); }
 .g-thumb:hover{ border-color:rgba(214,172,72,.5); }
+/* Single-image products: the thumb strip and dots only repeat the main image */
+.gallery[data-single] .g-thumbs,
+.gallery[data-single] .g-dots{ display:none; }
 
 /* pdp info */
 .pdp-info{ display:flex; flex-direction:column; gap:clamp(14px,2vw,22px); }
