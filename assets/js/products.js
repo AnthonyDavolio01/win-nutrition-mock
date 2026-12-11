@@ -107,7 +107,55 @@ export const PRODUCTS = {
       ["Can I use Crashout and Nuked on the same day?", "Keep them at least six hours apart. Avoid Crashout within six hours of bedtime. If you’re unsure about using both, ask your healthcare provider."],
       ["Can I take a second capsule if I’m still awake?", "No. The limit is one capsule in 24 hours."]
     ]
+  },
+
+  "day-night-bundle": {
+    id: "day-night-bundle",
+    sku: "win-bundle-1",
+    name: "Day & Night Bundle",
+    kicker: "Energy and sleep support",
+    tagline: "Save $10 when you buy both.",
+    price: 49.98,
+    compareAt: 59.98,
+    subscriptionPrice: 49.98,
+    servings: 55,
+    flavor: "Crashout + Nuked",
+    format: "2 products · 25 servings + 30 nights",
+    caffeine: "125 mg",
+    badge: "Save $10",
+    blurb: "The bundle includes a tub of Crashout Energy and a bottle of Nuked Sleep Support. You save $10 compared with buying them separately.",
+    cardBlurb: "Get both products for $49.98 instead of $59.98.",
+    included: ["crashout-energy", "nuked-sleep"],
+    images: [
+      { src: "/assets/img/crashout-1.webp", alt: "Day & Night Bundle — Crashout Energy tub" },
+      { src: "/assets/img/nuked-1.webp", alt: "Day & Night Bundle — Nuked Sleep Support jar" }
+    ],
+    rating: { value: 4.7, count: 96 },
+    highlights: [
+      "Crashout Energy — 25 servings of 125 mg caffeine + theanine",
+      "Nuked Sleep Support — 30 capsules of GABA + magnesium + melatonin",
+      "Saves $10 versus buying both separately",
+      "Each product has its own supplement facts label",
+      "Refills cost the same as a one-time purchase"
+    ],
+    panel: [
+      ["Crashout Energy", "1 tub · 25 servings", "†"],
+      ["Nuked Sleep Support", "1 jar · 30 capsules", "†"]
+    ],
+    directions: "Crashout: mix 1 scoop with 10–12 oz cold water, 20–30 minutes before a work block or training. Nuked: one capsule 30–45 minutes before bed. Leave at least six hours between the two.",
+    warning: "Crashout contains about 125 mg caffeine per serving. Not for children, people who are pregnant or nursing, or anyone sensitive to caffeine. Melatonin may cause drowsiness — do not drive after taking Nuked.",
+    claims: [
+      "Supports energy and mental focus during the day, and restful sleep at night.",
+      "Formulated in the USA."
+    ],
+    ingredients: "Both tubs ship together, each labelled with its own supplement facts panel.",
+    faqs: [
+      ["Do I save money?", "Yes. The pair costs $49.98 instead of $59.98, so you save $10."],
+      ["Does it count as one subscription?", "Yes. Both products arrive together for $49.98 per refill. You choose how often."],
+      ["Can I swap one of them?", "The bundle always includes one of each. To order a different combination, add the products separately."],
+      ["Does it ship free?", "The bundle costs $49.98, just below the $50 cutoff. US shipping is $5.95 if you order the bundle alone."]
+    ]
   }
 };
 
-export const PRODUCT_ORDER = ["crashout-energy", "nuked-sleep"];
+export const PRODUCT_ORDER = ["crashout-energy", "nuked-sleep", "day-night-bundle"];
