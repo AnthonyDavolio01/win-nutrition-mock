@@ -84,7 +84,7 @@ function buildDrawer() {
     <div class="drawer-foot">
       <div class="drawer-sub"><span>Subtotal</span><b data-subtotal>$0.00</b></div>
       <a class="btn btn--gold btn--block" href="/checkout.html">Checkout <span class="arrow">→</span></a>
-      <p class="drawer-note">Free shipping over $50</p>
+      <p class="drawer-note">Free US shipping on $50+</p>
     </div>`;
   document.body.append(mask, d);
   mask.addEventListener("click", closeDrawer);
@@ -250,9 +250,9 @@ document.querySelectorAll("[data-form]").forEach((f) => {
     const ok = f.querySelector("[data-form-ok]");
     if (ok) { ok.hidden = false; }
     const btn = f.querySelector("button[type=submit]");
-    if (btn) { btn.textContent = "You're in ✓"; btn.disabled = true; }
+    if (btn) { btn.textContent = "Preview complete"; btn.disabled = true; }
     if (email) email.value = "";
-    toast("Saved — check your inbox");
+    toast("Demo only. Nothing was sent.");
   });
 });
 
