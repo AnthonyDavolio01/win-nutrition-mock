@@ -214,6 +214,11 @@ document.getElementById("sub-price").innerHTML = `${money(p.subscriptionPrice)}<
 document.getElementById("once-price").innerHTML = `${money(p.price)}<small>once</small>`;
 document.getElementById("sub-sub").textContent =
   `Auto-ship every 45 days, paid ${money(p.subscriptionPrice)} each time. Cancel or skip anytime. Free shipping every delivery.`;
+/* bundles are not "a single tub" — the one-time line has to say so */
+if (p.included) {
+  const onceSub = document.querySelector('input[name=plan][value=once]').closest(".plan-opt").querySelector(".plan-sub");
+  if (onceSub) onceSub.textContent = `Both products, shipped together once. No commitment.`;
+}
 
 document.getElementById("pdp-highlights").innerHTML =
   `<ul>${p.highlights.map((h) => `<li>${h}</li>`).join("")}</ul>
