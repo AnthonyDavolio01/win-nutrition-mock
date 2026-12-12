@@ -127,8 +127,9 @@ export const PRODUCTS = {
     cardBlurb: "Get both products for $49.98 instead of $59.98.",
     included: ["crashout-energy", "nuked-sleep"],
     images: [
-      { src: "/assets/img/crashout-1.webp", alt: "Day & Night Bundle — Crashout Energy tub" },
-      { src: "/assets/img/nuked-1.webp", alt: "Day & Night Bundle — Nuked Sleep Support jar" }
+      { src: "/assets/img/bundle-day-night.webp", alt: "Crashout Energy tub beside Nuked Sleep Support jar" },
+      { src: "/assets/img/crashout-1.webp", alt: "Crashout Energy tub" },
+      { src: "/assets/img/nuked-1.webp", alt: "Nuked Sleep Support jar" }
     ],
     rating: { value: 4.7, count: 96 },
     highlights: [
