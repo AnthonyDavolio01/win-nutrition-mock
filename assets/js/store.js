@@ -320,6 +320,50 @@ if (nav) {
   addEventListener("pageshow", () => document.body.classList.remove("nav-open"));
 }
 
+/* ---------------- intro: WN monogram split ----------------
+   Runs once per landing. Hold the lockup, part the W and N, then
+   reveal the film underneath. Skipped on repeat visits in the same
+   session, and skipped entirely for reduced-motion users. */
+const intro = document.getElementById("intro");
+if (intro) {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const seen = (() => {
+    try { return sessionStorage.getItem("win.intro.v1") === "1"; }
+    catch { return false; }
+  })();
+
+  if (reduce || seen) {
+    intro.classList.add("is-done");
+  } else {
+    try { sessionStorage.setItem("win.intro.v1", "1"); } catch {}
+    const stage = intro.querySelector(".intro-stage");
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      intro.classList.add("is-done");
+    };
+
+    requestAnimationFrame(() => {
+      intro.classList.add("is-in");
+      // lockup holds ~700ms, then the letters part
+      setTimeout(() => {
+        intro.classList.add("is-split");
+        // fallback timer in case animationend never fires (e.g. tab hidden)
+        setTimeout(finish, 1000);
+      }, 700);
+    });
+
+    intro.addEventListener("animationend", (e) => {
+      if (e.animationName === "introOut") finish();
+    });
+    // if the visitor scrolls or clicks during the intro, get out of the way
+    addEventListener("wheel", finish, { once: true, passive: true });
+    addEventListener("touchstart", finish, { once: true, passive: true });
+    addEventListener("keydown", finish, { once: true });
+  }
+}
+
 /* ---------------- init ---------------- */
 renderCount();
 buildDrawer();
