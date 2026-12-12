@@ -276,6 +276,7 @@ if (film) {
     // only fetch + play when the band is actually visible
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
+        if (document.querySelector("#intro[open]")) return;
         if (e.isIntersecting && !userPaused) film.play().catch(() => {});
         else film.pause();
       });
@@ -301,8 +302,6 @@ if (film) {
     const start = () => { film.preload = "auto"; film.load(); };
     if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 2500 });
     else setTimeout(start, 1200);
-  } else {
-    film.play().catch(() => {});
   }
 }
 
@@ -318,51 +317,6 @@ if (nav) {
     a.addEventListener("click", () => document.body.classList.remove("nav-open"))
   );
   addEventListener("pageshow", () => document.body.classList.remove("nav-open"));
-}
-
-/* ---------------- intro: WN monogram split ----------------
-   Runs once per landing. Hold the lockup, part the W and N, then
-   reveal the film underneath. Skipped on repeat visits in the same
-   session, and skipped entirely for reduced-motion users. */
-const intro = document.getElementById("intro");
-if (intro) {
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const seen = (() => {
-    try { return sessionStorage.getItem("win.intro.v1") === "1"; }
-    catch { return false; }
-  })();
-
-  if (reduce || seen) {
-    intro.classList.add("is-done");
-  } else {
-    try { sessionStorage.setItem("win.intro.v1", "1"); } catch {}
-    let done = false;
-    const finish = () => {
-      if (done) return;
-      done = true;
-      intro.classList.add("is-done");
-    };
-
-    const split = () => {
-      intro.classList.add("is-split");
-      setTimeout(finish, 1000);
-    };
-
-    // Drive the sequence with plain timers so a hidden tab or headless render
-    // can't stall it (rAF does not fire when document.hidden is true).
-    intro.classList.add("is-in");
-    setTimeout(split, 700);
-    // absolute deadline: whatever else happens, the film is reachable in 2s
-    setTimeout(finish, 2100);
-
-    intro.addEventListener("animationend", (e) => {
-      if (e.animationName === "introOut") finish();
-    });
-    // if the visitor scrolls or clicks during the intro, get out of the way
-    addEventListener("wheel", finish, { once: true, passive: true });
-    addEventListener("touchstart", finish, { once: true, passive: true });
-    addEventListener("keydown", finish, { once: true });
-  }
 }
 
 /* ---------------- init ---------------- */

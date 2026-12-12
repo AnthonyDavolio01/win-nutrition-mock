@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=win2">
 <link rel="icon" href="/assets/img/logo-mark.webp">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"WIN Nutrition","url":"https://winnutrition.us","logo":"https://winnutrition.us/assets/img/logo-mark.webp","description":"WIN Nutrition is part of World Independent News, founded by Owen Shroyer.","parentOrganization":{"@type":"Organization","name":"World Independent News","founder":{"@type":"Person","name":"Owen Shroyer"}}}
@@ -25,13 +25,12 @@
 <body>
 
 
-<!-- ============ INTRO: WN MONOGRAM SPLIT ============ -->
-<div class="intro" id="intro" aria-hidden="true">
-  <div class="intro-stage">
-    <div class="intro-half intro-half--w"><img src="/assets/img/logo-w.png" alt="" width="134" height="126"></div>
-    <div class="intro-half intro-half--n"><img src="/assets/img/logo-n.png" alt="" width="133" height="126"></div>
-  </div>
-</div>
+<!-- ============ INTRO: silent WIN reveal ============ -->
+<dialog class="intro" id="intro" autofocus aria-label="WIN Nutrition opening film">
+  <video id="intro-video" muted playsinline preload="none" aria-hidden="true"></video>
+  <button type="button" id="intro-skip">Skip intro <span aria-hidden="true">→</span></button>
+</dialog>
+<script src="/assets/js/intro.js"></script>
 
 <header class="nav">
   <div class="wrap wrap--wide nav-inner">
@@ -61,7 +60,7 @@
   <div class="film-frame">
     <video class="film-video" id="crashout-film"
            poster="/assets/video/hero-poster.jpg"
-           autoplay muted loop playsinline preload="auto"
+           muted loop playsinline preload="auto"
            width="1280" height="853" aria-label="Crashout Energy tub on a tire beside a glass of pomegranate and hibiscus, with a checkered flag">
       <source src="/assets/video/hero-720.webm" type="video/webm">
       <source src="/assets/video/hero-720.mp4" type="video/mp4">
@@ -322,9 +321,9 @@
   </div>
 </footer>
 
-<script type="module" src="/assets/js/store.js"></script>
+<script type="module" src="/assets/js/store.js?v=win2"></script>
 <script type="module">
-  import { addLine, toast } from "/assets/js/store.js";
+  import { addLine, toast } from "/assets/js/store.js?v=win2";
   // hero subscribe checkbox drives the plan on the quick-add
   document.querySelector("[data-quick-sub]")?.addEventListener("change", () => {});
 </script>
