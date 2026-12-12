@@ -49,7 +49,7 @@ export const PRODUCTS = {
       ["Caffeine Anhydrous", "125 mg", "†"]
     ],
     directions: "Mix 1 scoop (9 g) with 10–12 oz of cold water. One scoop is a full serving; do not exceed two in 24 hours.",
-    warning: "Contains about 125 mg caffeine per serving — roughly one and a half cups of coffee. Not for children, people who are pregnant or nursing, or anyone sensitive to caffeine. Not for use within six hours of bedtime.",
+    warning: "The facts panel lists 125 mg of caffeine anhydrous. The product graphic lists about 200 mg of caffeine per serving. Check your tub before use. Not for children, people who are pregnant or nursing, or anyone sensitive to caffeine. Not for use within six hours of bedtime.",
     claims: [
       "Supports energy, metabolism and focus.",
       "We developed Crashout in the USA."
@@ -132,7 +132,7 @@ export const PRODUCTS = {
     ],
     rating: { value: 4.7, count: 96 },
     highlights: [
-      "Crashout Energy — 25 servings of 125 mg caffeine + theanine",
+      "Crashout Energy — 25 servings with caffeine and L-theanine",
       "Nuked Sleep Support — 30 capsules of GABA + magnesium + melatonin",
       "Saves $10 versus buying both separately",
       "Each product has its own supplement facts label",
@@ -143,7 +143,7 @@ export const PRODUCTS = {
       ["Nuked Sleep Support", "1 jar · 30 capsules", "†"]
     ],
     directions: "Crashout: mix 1 scoop with 10–12 oz cold water, 20–30 minutes before a work block or training. Nuked: one capsule 30–45 minutes before bed. Leave at least six hours between the two.",
-    warning: "Crashout contains about 125 mg caffeine per serving. Not for children, people who are pregnant or nursing, or anyone sensitive to caffeine. Melatonin may cause drowsiness — do not drive after taking Nuked.",
+    warning: "Crashout: The facts panel lists 125 mg of caffeine anhydrous. The product graphic lists about 200 mg of caffeine per serving. Check your tub before use. Not for children, people who are pregnant or nursing, or anyone sensitive to caffeine. Melatonin may cause drowsiness — do not drive after taking Nuked.",
     claims: [
       "Supports energy and mental focus during the day, and restful sleep at night.",
       "Formulated in the USA."

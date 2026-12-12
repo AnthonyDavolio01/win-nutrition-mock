@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/crashout.css">
 <link rel="icon" href="/assets/img/logo-mark.webp">
 </head>
 <body>
@@ -43,7 +44,7 @@
   <div class="pdp" id="pdp">
 
     <!-- gallery -->
-    <div class="gallery" data-gallery>
+    <div class="gallery" data-gallery data-page-owned>
       <div class="g-main">
         <div class="g-track" id="g-track"></div>
         <button class="g-nav g-nav--prev" aria-label="Previous image">
@@ -258,16 +259,41 @@ document.getElementById("g-dots").innerHTML = p.images.map((i, n) =>
 document.getElementById("g-thumbs").innerHTML = p.images.map((i, n) =>
   `<button class="g-thumb" aria-selected="${n === 0}" aria-label="${i.alt}"><img src="${i.src}" alt=""></button>`).join("");
 
-/* --- re-init gallery listeners (store.js runs after this module and skips [data-page-owned]) --- */
+/* This page owns the gallery. Mark it in HTML before store.js loads. */
 const g = document.querySelector("[data-gallery]");
 const slides = [...g.querySelectorAll(".g-slide")];
 const dots = [...g.querySelectorAll(".g-dot")];
 const thumbs = [...g.querySelectorAll(".g-thumb")];
 const prev = g.querySelector(".g-nav--prev");
 const next = g.querySelector(".g-nav--next");
+const formulaIndex = p.images.findIndex(image => image.src === "/assets/img/crashout-3.webp");
+const topics = [
+  ["Focus and blood flow", "For focus, look for citicoline on the label. A scoop contains 100 mg. The nitric oxide callout refers to the 500 mg of agmatine sulfate."],
+  ["Caffeine and timing", "Mix one scoop 20–30 minutes before you train. The facts panel lists 125 mg of caffeine anhydrous. The blend also includes guarana, yerba mate and green tea. Avoid Crashout within six hours of bedtime."],
+  ["Taurine and hydration", "One scoop has 1,500 mg of taurine. Mix it with 10–12 ounces of cold water. If you prefer a lighter taste, go with 12."],
+  ["Energy and recovery", "The flame icon points to two ingredients: L-carnitine L-tartrate (1,000 mg) and L-leucine (500 mg). You’ll find both just below taurine on the facts panel."]
+];
+if (formulaIndex >= 0) {
+  const panel = slides[formulaIndex];
+  panel.classList.add("formula");
+  panel.innerHTML = `
+    <h2>Inside Crashout</h2>
+    ${topics.map(([title, text], i) => `
+      <details class="formula-row" name="crashout" style="--row:${i}">
+        <summary>${title}</summary><p>${text}</p>
+      </details>`).join("")}
+    <div class="formula-note">
+      <strong>Caffeine:</strong> The product graphic lists about 200 mg per serving. Check your tub before use.
+      Not for children, anyone pregnant or nursing, or people sensitive to caffeine.
+      <a href="${p.images[formulaIndex].src}" target="_blank" rel="noopener">View original label and FDA disclaimer ↗</a>
+    </div>`;
+  thumbs[formulaIndex].setAttribute("aria-label", "Explore Crashout ingredients");
+}
 let idx = 0;
 const go = (n) => {
   idx = (n + slides.length) % slides.length;
+  g.classList.toggle("show-formula", idx === formulaIndex);
+  slides.forEach((slide, i) => { slide.inert = i !== idx; });
   track.style.transform = `translateX(-${idx * 100}%)`;
   dots.forEach((d, i) => d.setAttribute("aria-selected", String(i === idx)));
   thumbs.forEach((d, i) => d.setAttribute("aria-selected", String(i === idx)));
@@ -281,9 +307,9 @@ if (slides.length < 2) {
   prev.addEventListener("click", () => go(idx - 1));
   next.addEventListener("click", () => go(idx + 1));
   dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
-  thumbs.forEach((d, i) => d.addEventListener("click", () => { go(i); d.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); }));
+  thumbs.forEach((d, i) => d.addEventListener("click", () => { go(i); d.scrollIntoView({ block: "nearest", inline: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); }));
 }
-g.dataset.pageOwned = "1";
+
 
 let sx = null, sy = null, drag = false;
 const main = g.querySelector(".g-main");
@@ -307,7 +333,7 @@ main.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") go(idx + 1);
   if (e.key === "ArrowLeft") go(idx - 1);
 });
-go(0);
+go(formulaIndex >= 0 ? formulaIndex : 0);
 
 /* --- plan scope wiring --- */
 const scope = document.getElementById("plan-scope");
