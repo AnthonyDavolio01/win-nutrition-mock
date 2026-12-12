@@ -30,8 +30,8 @@
     <a class="nav-logo" href="/" aria-label="WIN Nutrition home"><img src="/assets/img/logo-mark.webp" alt="WIN Nutrition"></a>
     <nav class="nav-links" aria-label="Main">
       <a href="/shop.html">Shop</a>
-      <a href="/product.html?id=crashout-energy">Crashout Energy</a>
-      <a href="/product.html?id=nuked-sleep">Nuked Sleep</a>
+      <a href="/crashout-energy/">Crashout Energy</a>
+      <a href="/nuked-sleep/">Nuked Sleep</a>
       <a href="/support.html">Support</a>
       <a href="/about.html">About</a>
     </nav>
@@ -176,7 +176,7 @@
         <img src="/assets/img/logo-mark.webp" alt="WIN Nutrition">
         <p>WIN Nutrition is part of World Independent News, founded by Owen Shroyer.</p>
       </div>
-      <div><h4>Shop</h4><ul><li><a href="/shop.html">All products</a></li><li><a href="/product.html?id=crashout-energy">Crashout Energy</a></li><li><a href="/product.html?id=nuked-sleep">Nuked Sleep Support</a></li></ul></div>
+      <div><h4>Shop</h4><ul><li><a href="/shop.html">All products</a></li><li><a href="/crashout-energy/">Crashout Energy</a></li><li><a href="/nuked-sleep/">Nuked Sleep Support</a></li></ul></div>
       <div><h4>Help</h4><ul><li><a href="/support.html">Support &amp; FAQ</a></li><li><a href="/support.html#shipping">Shipping</a></li><li><a href="/support.html#returns">Returns</a></li><li><a href="/support.html#contact">Contact us</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="/about.html">About WIN</a></li><li><a href="/support.html#policies">Privacy</a></li><li><a href="/support.html#policies">Terms</a></li></ul></div>
     </div>
@@ -191,13 +191,15 @@
 import { PRODUCTS, PRODUCT_ORDER } from "/assets/js/products.js";
 import { money, addLine, toast, openDrawer } from "/assets/js/store.js";
 
-const id = new URLSearchParams(location.search).get("id") || PRODUCT_ORDER[0];
+const id = window.WIN_PRODUCT_ID || new URLSearchParams(location.search).get("id") || PRODUCT_ORDER[0];
 const p = PRODUCTS[id] || PRODUCTS[PRODUCT_ORDER[0]];
 
 document.title = `${p.name} — WIN Nutrition`;
 document.querySelector('meta[name=description]').content = p.blurb;
 const canon = document.querySelector('link[rel=canonical]');
-if (canon) canon.href = location.origin + "/product.html?id=" + encodeURIComponent(p.id);
+if (canon) canon.href = window.WIN_PRODUCT_ID
+  ? location.origin + "/" + window.WIN_PRODUCT_ID + "/"
+  : location.origin + "/product.html?id=" + encodeURIComponent(p.id);
 document.getElementById("crumb-name").textContent = p.name;
 
 /* --- text content --- */
@@ -240,7 +242,8 @@ document.getElementById("pdp-panel").innerHTML =
    <table><thead><tr><th>Ingredient</th><th>Per serving</th><th>%DV</th></tr></thead>
    <tbody>${p.panel.map(([n, a, dv]) => `<tr><td>${n}</td><td>${a}</td><td>${dv}</td></tr>`).join("")}</tbody></table>
    <p style="font-size:12px;color:var(--ink-mute);margin-top:6px">† Daily value not established.</p>
-   <p style="font-size:12px;color:var(--ink-mute)"><b style="color:var(--ink-soft)">Other ingredients:</b> ${p.ingredients}</p>`;
+   <p style="font-size:12px;color:var(--ink-mute)"><b style="color:var(--ink-soft)">Other ingredients:</b> ${p.ingredients}</p>
+   <p style="font-size:12px;margin-top:10px"><a href="/crashout-energy-ingredients/" style="color:var(--gold-bright)">Every dose explained →</a>${p.caffeine !== "—" ? ' &nbsp;·&nbsp; <a href="/crashout-energy-caffeine/" style="color:var(--gold-bright)">How much caffeine? →</a>' : ""}</p>`;
 
 document.getElementById("pdp-directions").innerHTML =
   `<p>${p.directions}</p><p><b style="color:var(--ink-soft)">Warning:</b> ${p.warning}</p>`;
@@ -248,7 +251,11 @@ document.getElementById("pdp-directions").innerHTML =
 document.getElementById("pdp-faq").innerHTML =
   p.faqs.map(([q, a]) => `<p><b style="color:var(--ink)">${q}</b><br>${a}</p>`).join("");
 
-/* --- product schema --- */
+/* --- product schema ---
+   The three static product pages ship their own JSON-LD in the head, so they set
+   window.WIN_STATIC_SCHEMA and this block does nothing there. The ?id= page still
+   needs it. Two Product nodes on one URL would be ambiguous to Google. */
+if (!window.WIN_STATIC_SCHEMA) {
 const ld = document.createElement("script");
 ld.type = "application/ld+json";
 ld.textContent = JSON.stringify({
@@ -262,11 +269,12 @@ ld.textContent = JSON.stringify({
     availability: "https://schema.org/InStock",
     itemCondition: "https://schema.org/NewCondition",
     seller: { "@type": "Organization", name: "WIN Nutrition", url: "https://www.winnutrition.us" },
-    url: location.origin + "/product.html?id=" + encodeURIComponent(p.id)
+    url: window.WIN_PRODUCT_ID ? location.origin + "/" + window.WIN_PRODUCT_ID + "/" : location.origin + "/product.html?id=" + encodeURIComponent(p.id)
   }
   /* aggregateRating omitted until Owen confirms the review counts are real — see products.js */
 });
 document.head.appendChild(ld);
+}
 
 /* --- gallery build --- */
 const track = document.getElementById("g-track");
