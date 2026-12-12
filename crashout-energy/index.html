@@ -363,7 +363,8 @@ main.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") go(idx + 1);
   if (e.key === "ArrowLeft") go(idx - 1);
 });
-go(formulaIndex >= 0 ? formulaIndex : 0);
+const mqPhone = matchMedia("(max-width: 760px)");
+go(mqPhone.matches ? 0 : (formulaIndex >= 0 ? formulaIndex : 0));
 
 /* --- plan scope wiring --- */
 const scope = document.getElementById("plan-scope");
