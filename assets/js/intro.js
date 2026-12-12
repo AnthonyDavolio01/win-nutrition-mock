@@ -20,9 +20,10 @@
     finished = true;
     controller.abort();
     clearTimeout(deadline);
-    // dissolve the plate out so the reveal is a fade, not a cut
+    // dissolve the plate out so the reveal is a fade, not a cut.
+    // Short: the intro must never keep a shopper from the Add to Cart button.
     const fade = dialog.animate([{ opacity: 1 }, { opacity: 0 }],
-      { duration: 340, easing: "ease-out", fill: "forwards" });
+      { duration: 220, easing: "ease-out", fill: "forwards" });
     fade.onfinish = () => {
       video.pause();
       dialog.close();
@@ -42,10 +43,10 @@
   window.addEventListener("touchmove", finish, { ...options, passive: true });
 
   // A stalled or undecodable video must not trap the visitor.
-  deadline = setTimeout(finish, 2400);
+  deadline = setTimeout(finish, 1600);
   video.addEventListener("playing", () => {
     clearTimeout(deadline);
-    deadline = setTimeout(finish, 2400);
+    deadline = setTimeout(finish, 1600);
   }, { ...options, once: true });
 
   video.muted = true;
