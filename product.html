@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Product — WIN Nutrition</title>
+<meta name="robots" content="noindex, follow">
+<!-- GO-LIVE (once Owen's domain moves to this site): delete the noindex meta above,
+     switch rel=canonical + og:image + schema url to https://www.winnutrition.us,
+     and replace the query-string product URLs with static ones. -->
+<link rel="canonical" href="https://upregulator.com/product.html">
+<script src="/assets/js/analytics.js" defer></script>
+<meta property="og:url" content="https://upregulator.com/product.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://upregulator.com/assets/img/crashout-1.webp">
 <meta name="description" content="Check ingredients, serving sizes and prices for Crashout Energy, Nuked Sleep Support and the Day &amp; Night Bundle.">
 <meta name="theme-color" content="#060607">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -108,7 +117,7 @@
         <div class="pdp-buy">
           <button class="btn btn--gold btn--block" data-pdp-add>Add to cart — <span data-dynamic-price>$0.00</span> <span class="arrow">→</span></button>
           <div class="pdp-reassure">
-            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Free US shipping $50+</span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Free US shipping $49+</span>
             <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Cancel refills anytime</span>
             <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Demo checkout</span>
           </div>
@@ -187,6 +196,8 @@ const p = PRODUCTS[id] || PRODUCTS[PRODUCT_ORDER[0]];
 
 document.title = `${p.name} — WIN Nutrition`;
 document.querySelector('meta[name=description]').content = p.blurb;
+const canon = document.querySelector('link[rel=canonical]');
+if (canon) canon.href = location.origin + "/product.html?id=" + encodeURIComponent(p.id);
 document.getElementById("crumb-name").textContent = p.name;
 
 /* --- text content --- */
@@ -222,7 +233,7 @@ if (p.included) {
 
 document.getElementById("pdp-highlights").innerHTML =
   `<ul>${p.highlights.map((h) => `<li>${h}</li>`).join("")}</ul>
-   <p style="margin-top:14px">${p.format} · ${p.flavor}${p.caffeine !== "—" ? " · " + p.caffeine + " caffeine anhydrous" : ""}</p>`;
+   <p style="margin-top:14px">${p.format} · ${p.flavor}${p.caffeine !== "—" ? " · " + p.caffeine + " caffeine anhydrous" + (p.caffeineTotal ? " (" + p.caffeineTotal + " total)" : "") : ""}</p>`;
 
 document.getElementById("pdp-panel").innerHTML =
   `<p style="color:var(--ink-mute);font-size:12px">${p.format}</p>
@@ -244,9 +255,16 @@ ld.textContent = JSON.stringify({
   "@context": "https://schema.org", "@type": "Product",
   name: p.name, sku: p.sku, description: p.blurb,
   brand: { "@type": "Brand", name: "WIN Nutrition" },
-  image: p.images.map((i) => "https://winnutrition.us" + i.src),
-  offers: { "@type": "Offer", priceCurrency: "USD", price: p.price.toFixed(2), availability: "https://schema.org/InStock", url: location.href },
-  aggregateRating: { "@type": "AggregateRating", ratingValue: p.rating.value, reviewCount: p.rating.count }
+  image: p.images.map((i) => location.origin + i.src),
+  offers: {
+    "@type": "Offer", priceCurrency: "USD", price: p.price.toFixed(2),
+    priceValidUntil: "2027-12-31",
+    availability: "https://schema.org/InStock",
+    itemCondition: "https://schema.org/NewCondition",
+    seller: { "@type": "Organization", name: "WIN Nutrition", url: "https://www.winnutrition.us" },
+    url: location.origin + "/product.html?id=" + encodeURIComponent(p.id)
+  }
+  /* aggregateRating omitted until Owen confirms the review counts are real — see products.js */
 });
 document.head.appendChild(ld);
 
@@ -349,9 +367,10 @@ let qty = 1;
 function sync() {
   const plan = scope.querySelector("input[name=plan]:checked").value;
   freqWrap.hidden = plan !== "sub";
-  dyn.textContent = money(p.price * qty);
+  const unit = plan === "sub" ? p.subscriptionPrice : p.price;
+  dyn.textContent = money(unit * qty);
   const bb = document.getElementById("bb-price");
-  if (bb) bb.textContent = money(p.price * qty);
+  if (bb) bb.textContent = money(unit * qty);
   if (freqSel.value) {
     const lbl = { 30: "30 days", 45: "45 days", 60: "60 days" }[freqSel.value];
     const narrow = matchMedia("(max-width: 760px)").matches;
@@ -366,8 +385,9 @@ scope.querySelector("[data-inc-lg]").addEventListener("click", () => { qty = Mat
 scope.querySelector("[data-dec-lg]").addEventListener("click", () => { qty = Math.max(1, qty - 1); qtyEl.textContent = qty; sync(); });
 sync();
 
+document.dispatchEvent(new CustomEvent("win:event", { detail: { name: "view_item", params: { currency: "USD", value: p.price, items: [{ item_id: p.id, item_name: p.name, price: p.price }] } } }));
+
 document.getElementById("bb-name").textContent = p.name;
-document.getElementById("bb-price").textContent = money(p.price * qty);
 
 function addFromPage() {
   const plan = scope.querySelector("input[name=plan]:checked").value;

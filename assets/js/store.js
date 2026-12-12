@@ -24,6 +24,10 @@ function addLine(productId, plan, freq, qty = 1) {
   if (found) found.qty += qty;
   else items.push({ key, id: productId, plan, freq, qty, price: plan === "sub" ? p.subscriptionPrice : p.price });
   write(items);
+  const unit = plan === "sub" ? p.subscriptionPrice : p.price;
+  document.dispatchEvent(new CustomEvent("win:event", {
+    detail: { name: "add_to_cart", params: { currency: "USD", value: unit * qty, items: [{ item_id: p.id, item_name: p.name, price: unit, quantity: qty }] } }
+  }));
 }
 function setQty(key, qty) {
   const items = read();
@@ -84,7 +88,7 @@ function buildDrawer() {
     <div class="drawer-foot">
       <div class="drawer-sub"><span>Subtotal</span><b data-subtotal>$0.00</b></div>
       <a class="btn btn--gold btn--block" href="/checkout.html">Checkout <span class="arrow">→</span></a>
-      <p class="drawer-note">Free US shipping on $50+</p>
+      <p class="drawer-note">Free US shipping on $49+</p>
     </div>`;
   document.body.append(mask, d);
   mask.addEventListener("click", closeDrawer);

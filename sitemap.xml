@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- staging sitemap; product URLs are query-string until static product pages exist -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://upregulator.com/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://upregulator.com/shop.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://upregulator.com/product.html?id=crashout-energy</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://upregulator.com/product.html?id=nuked-sleep</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://upregulator.com/product.html?id=day-night-bundle</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://upregulator.com/about.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://upregulator.com/support.html</loc><changefreq>weekly</changefreq></url>
+</urlset>

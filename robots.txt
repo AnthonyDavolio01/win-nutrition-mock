@@ -1,0 +1,9 @@
+# upregulator.com - WIN Nutrition client-review mock (staging).
+# Pages carry <meta name="robots" content="noindex, follow"> while under review.
+# Do NOT disallow crawling here, or Google never sees the noindex tag.
+# At launch: strip the noindex meta, point rel=canonical at the live domain,
+# and simplify this file to an allow-all + Sitemap line.
+User-agent: *
+Allow: /
+
+Sitemap: https://upregulator.com/sitemap.xml

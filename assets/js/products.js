@@ -1,6 +1,9 @@
 /* WIN Nutrition — catalogue.
    Prices are the live winnutrition.us prices captured 2026-12-09.
-   Subscription = same price, auto-ship (client decision 2026-12-09). */
+   Subscription = 15% off, auto-ship (decision 2026-12-12).
+   TODO(Owen): the rating counts below are demo figures. Replace them with real
+   review counts from the live store before launch; Product schema omits
+   aggregateRating until they are confirmed. */
 
 export const PRODUCTS = {
   "crashout-energy": {
@@ -10,11 +13,12 @@ export const PRODUCTS = {
     kicker: "Pre-workout powder",
     tagline: "Fizzy pomegranate pre-workout",
     price: 39.99,
-    subscriptionPrice: 39.99,
+    subscriptionPrice: 33.99,
     servings: 25,
     flavor: "Pomegranate",
     format: "Powder · 9 g scoop",
     caffeine: "125 mg",
+    caffeineTotal: "~200 mg",
     badge: "Best seller",
     blurb: "Stir a scoop into cold water and it fizzes. You’ll taste pomegranate and hibiscus, with a little sweetness from stevia and monk fruit.",
     cardBlurb: "Each scoop has 125 mg of caffeine anhydrous, 200 mg of L-theanine and 100 mg of citicoline.",
@@ -49,7 +53,7 @@ export const PRODUCTS = {
       ["Caffeine Anhydrous", "125 mg", "†"]
     ],
     directions: "Mix 1 scoop (9 g) with 10–12 oz of cold water. One scoop is a full serving; do not exceed two in 24 hours.",
-    warning: "The facts panel lists 125 mg of caffeine anhydrous. The product graphic lists about 200 mg of caffeine per serving. Check your tub before use. Not for children, people who are pregnant or nursing, or anyone sensitive to caffeine. Not for use within six hours of bedtime.",
+    warning: "The facts panel lists 125 mg of caffeine anhydrous; the guarana, yerba mate and green tea extracts bring total caffeine to about 200 mg per serving. Check your tub before use. Not for children, people who are pregnant or nursing, or anyone sensitive to caffeine. Not for use within six hours of bedtime.",
     claims: [
       "Supports energy, metabolism and focus.",
       "We developed Crashout in the USA."
@@ -70,7 +74,7 @@ export const PRODUCTS = {
     kicker: "Sleep support",
     tagline: "One capsule before bed",
     price: 19.99,
-    subscriptionPrice: 19.99,
+    subscriptionPrice: 16.99,
     servings: 30,
     flavor: "Capsule",
     format: "Capsule · 30 count",
@@ -117,11 +121,12 @@ export const PRODUCTS = {
     tagline: "Save $10 when you buy both.",
     price: 49.98,
     compareAt: 59.98,
-    subscriptionPrice: 49.98,
+    subscriptionPrice: 42.48,
     servings: 55,
     flavor: "Crashout + Nuked",
     format: "2 products · 25 servings + 30 nights",
     caffeine: "125 mg",
+    caffeineTotal: "~200 mg",
     badge: "Save $10",
     blurb: "The bundle includes a tub of Crashout Energy and a bottle of Nuked Sleep Support. You save $10 compared with buying them separately.",
     cardBlurb: "Get both products for $49.98 instead of $59.98.",
@@ -137,14 +142,14 @@ export const PRODUCTS = {
       "Nuked Sleep Support — 30 capsules of GABA + magnesium + melatonin",
       "Saves $10 versus buying both separately",
       "Each product has its own supplement facts label",
-      "Refills cost the same as a one-time purchase"
+      "Refills save 15% — $42.48 per refill instead of $49.98"
     ],
     panel: [
       ["Crashout Energy", "1 tub · 25 servings", "†"],
       ["Nuked Sleep Support", "1 jar · 30 capsules", "†"]
     ],
     directions: "Crashout: mix 1 scoop with 10–12 oz cold water, 20–30 minutes before a work block or training. Nuked: one capsule 30–45 minutes before bed. Leave at least six hours between the two.",
-    warning: "Crashout: The facts panel lists 125 mg of caffeine anhydrous. The product graphic lists about 200 mg of caffeine per serving. Check your tub before use. Not for children, people who are pregnant or nursing, or anyone sensitive to caffeine. Melatonin may cause drowsiness — do not drive after taking Nuked.",
+    warning: "Crashout: The facts panel lists 125 mg of caffeine anhydrous; the guarana, yerba mate and green tea extracts bring total caffeine to about 200 mg per serving. Check your tub before use. Not for children, people who are pregnant or nursing, or anyone sensitive to caffeine. Melatonin may cause drowsiness — do not drive after taking Nuked.",
     claims: [
       "Supports energy and mental focus during the day, and restful sleep at night.",
       "Formulated in the USA."
@@ -152,9 +157,9 @@ export const PRODUCTS = {
     ingredients: "Both tubs ship together, each labelled with its own supplement facts panel.",
     faqs: [
       ["Do I save money?", "Yes. The pair costs $49.98 instead of $59.98, so you save $10."],
-      ["Does it count as one subscription?", "Yes. Both products arrive together for $49.98 per refill. You choose how often."],
+      ["Does it count as one subscription?", "Yes. Both products arrive together for $42.48 per refill — 15% off the one-time price. You choose how often."],
       ["Can I swap one of them?", "The bundle always includes one of each. To order a different combination, add the products separately."],
-      ["Does it ship free?", "The bundle costs $49.98, just below the $50 cutoff. US shipping is $5.95 if you order the bundle alone."]
+      ["Does it ship free?", "Yes. The bundle is $49.98 and free US shipping starts at $49, so the bundle always ships free."]
     ]
   }
 };

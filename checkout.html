@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Checkout — WIN Nutrition</title>
 <meta name="robots" content="noindex">
+<!-- GO-LIVE (once Owen's domain moves to this site): delete the noindex meta above,
+     switch rel=canonical + og:image + schema url to https://www.winnutrition.us,
+     and replace the query-string product URLs with static ones. -->
+<link rel="canonical" href="https://upregulator.com/checkout.html">
+<script src="/assets/js/analytics.js" defer></script>
 <meta name="theme-color" content="#060607">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -91,7 +96,7 @@
       <div class="sum-line" id="ship-line"><span>Shipping</span><span data-ship>—</span></div>
       <div class="sum-line sum-line--muted"><span>Estimated tax</span><span>Not included in demo</span></div>
       <div class="sum-total"><span>Total</span><b data-total>$0.00</b></div>
-      <p class="drawer-note" style="margin-top:14px">Free US shipping on $50+</p>
+      <p class="drawer-note" style="margin-top:14px">Free US shipping on $49+</p>
     </aside>
   </div>
 </main>
@@ -106,7 +111,7 @@ import { money, read, total, remove } from "/assets/js/store.js";
 
 const items = read();
 const box = document.getElementById("co-items");
-const SHIP_FLAT = 5.95, SHIP_FREE = 50;
+const SHIP_FLAT = 5.95, SHIP_FREE = 49;
 
 function draw() {
   const items = read();
@@ -130,6 +135,13 @@ function draw() {
 draw();
 document.addEventListener("cart:change", draw);
 
+function track(name, extra) {
+  document.dispatchEvent(new CustomEvent("win:event", {
+    detail: { name, params: Object.assign({ currency: "USD", value: total() }, extra || {}) }
+  }));
+}
+if (read().length) track("begin_checkout");
+
 document.querySelector("[data-checkout]").addEventListener("submit", (e) => {
   e.preventDefault();
   const f = e.currentTarget;
@@ -138,6 +150,7 @@ document.querySelector("[data-checkout]").addEventListener("submit", (e) => {
   document.querySelector("[data-checkout-ok]").hidden = false;
   const btn = f.querySelector("button[type=submit]");
   btn.textContent = "Preview complete"; btn.disabled = true;
+  track("purchase", { transaction_id: "demo-" + Date.now(), demo: true });
   localStorage.setItem("win.cart.v1", "[]");
   document.dispatchEvent(new CustomEvent("cart:change", { detail: [] }));
   draw();
