@@ -336,7 +336,6 @@ if (intro) {
     intro.classList.add("is-done");
   } else {
     try { sessionStorage.setItem("win.intro.v1", "1"); } catch {}
-    const stage = intro.querySelector(".intro-stage");
     let done = false;
     const finish = () => {
       if (done) return;
@@ -344,15 +343,17 @@ if (intro) {
       intro.classList.add("is-done");
     };
 
-    requestAnimationFrame(() => {
-      intro.classList.add("is-in");
-      // lockup holds ~700ms, then the letters part
-      setTimeout(() => {
-        intro.classList.add("is-split");
-        // fallback timer in case animationend never fires (e.g. tab hidden)
-        setTimeout(finish, 1000);
-      }, 700);
-    });
+    const split = () => {
+      intro.classList.add("is-split");
+      setTimeout(finish, 1000);
+    };
+
+    // Drive the sequence with plain timers so a hidden tab or headless render
+    // can't stall it (rAF does not fire when document.hidden is true).
+    intro.classList.add("is-in");
+    setTimeout(split, 700);
+    // absolute deadline: whatever else happens, the film is reachable in 2s
+    setTimeout(finish, 2100);
 
     intro.addEventListener("animationend", (e) => {
       if (e.animationName === "introOut") finish();
