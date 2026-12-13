@@ -280,7 +280,6 @@ if (film) {
     // only fetch + play when the band is actually visible
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (document.querySelector("#intro[open]")) return;
         if (e.isIntersecting && !userPaused) film.play().catch(() => {});
         else film.pause();
       });

@@ -148,32 +148,6 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 .btn .arrow{ transition:transform var(--dur) var(--ease); }
 .btn:hover .arrow{ transform:translateX(3px); }
 
-/* ---------- silent WIN opening film ---------- */
-.intro{
-  position:fixed; inset:0; width:100%; height:100%;
-  max-width:none; max-height:none; overflow:hidden;
-  background:#000; border:0; margin:0; padding:0;
-}
-.intro::backdrop{ background:transparent; }
-.intro:focus{ outline:none; }
-/* Match the hero film frame exactly: same top offset (below the nav), same height,
-   same cover crop. The dissolve then has nothing to line up against — it reads as
-   one continuous image rather than a swap. */
-#intro-video{
-  position:absolute; left:0; right:0;
-  top:var(--nav-h);
-  height:calc(88svh);
-  width:100%;
-  object-fit:cover; object-position:center 42%;
-}
-@media (max-width:760px){
-  #intro-video{
-    top:var(--nav-h);
-    height:calc(86svh);
-    object-position:center 62%;
-  }
-}
-
 /* ---------- nav ---------- */
 .nav{
   position:sticky; top:0; z-index:90;
