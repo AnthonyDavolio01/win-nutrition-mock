@@ -4,15 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nuked Sleep Support — WIN Nutrition</title>
-<meta name="robots" content="noindex, follow">
-<!-- GO-LIVE (once Owen's domain moves to this site): delete the noindex meta above,
-     switch rel=canonical + og:image + schema url to https://www.winnutrition.us,
-     and replace the query-string product URLs with static ones. -->
-<link rel="canonical" href="https://upregulator.com/nuked-sleep/">
+<link rel="canonical" href="https://www.winnutrition.us/nuked-sleep/">
 <script src="/assets/js/analytics.js" defer></script>
-<meta property="og:url" content="https://upregulator.com/nuked-sleep/">
+<meta property="og:url" content="https://www.winnutrition.us/nuked-sleep/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://upregulator.com/assets/img/crashout-1.webp">
+<meta name="twitter:image" content="https://www.winnutrition.us/assets/img/crashout-1.webp">
 <meta name="description" content="Nuked combines 3 mg of melatonin with GABA, magnesium glycinate and L-theanine in one vegan capsule. A bottle lasts 30 nights.">
 <meta name="theme-color" content="#060607">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,8 +19,8 @@
 <link rel="icon" href="/assets/img/logo-mark.webp">
 <meta property="og:title" content="Nuked Sleep Support — WIN Nutrition">
 <meta property="og:description" content="Nuked combines 3 mg of melatonin with GABA, magnesium glycinate and L-theanine in one vegan capsule. A bottle lasts 30 nights.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Nuked Sleep Support", "sku": "win-nuked-1", "description": "Nuked combines 3 mg of melatonin with GABA, magnesium glycinate and L-theanine in one vegan capsule. A bottle lasts 30 nights.", "brand": {"@type": "Brand", "name": "WIN Nutrition"}, "image": ["https://upregulator.com/assets/img/nuked-1.webp"], "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "19.99", "priceValidUntil": "2027-12-31", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "seller": {"@type": "Organization", "name": "WIN Nutrition", "url": "https://www.winnutrition.us"}, "url": "https://upregulator.com/nuked-sleep/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://upregulator.com/"}, {"@type": "ListItem", "position": 2, "name": "Shop", "item": "https://upregulator.com/shop.html"}, {"@type": "ListItem", "position": 3, "name": "Nuked Sleep Support", "item": "https://upregulator.com/nuked-sleep/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Nuked Sleep Support", "sku": "win-nuked-1", "description": "Nuked combines 3 mg of melatonin with GABA, magnesium glycinate and L-theanine in one vegan capsule. A bottle lasts 30 nights.", "brand": {"@type": "Brand", "name": "WIN Nutrition"}, "image": ["https://www.winnutrition.us/assets/img/nuked-1.webp"], "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "19.99", "priceValidUntil": "2027-12-31", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "seller": {"@type": "Organization", "name": "WIN Nutrition", "url": "https://www.winnutrition.us"}, "url": "https://www.winnutrition.us/nuked-sleep/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.winnutrition.us/"}, {"@type": "ListItem", "position": 2, "name": "Shop", "item": "https://www.winnutrition.us/shop.html"}, {"@type": "ListItem", "position": 3, "name": "Nuked Sleep Support", "item": "https://www.winnutrition.us/nuked-sleep/"}]}</script>
 </head>
 <body>
 
@@ -83,52 +79,27 @@
         <span class="pdp-per" id="pdp-per"></span>
       </div>
 
-      <!-- buy box -->
+      <!-- buy box — the shop is Wix Stores on winnutrition.us; this button hands off -->
       <div class="plan" data-plan-scope id="plan-scope">
-        <label class="plan-opt">
-          <input type="radio" name="plan" value="sub" checked>
-          <span class="radio" aria-hidden="true"></span>
-          <span>
-            <span class="plan-label">Automatic refills <span class="pill">Same price</span></span>
-            <span class="plan-sub" id="sub-sub">Choose how often you want a refill. Skip a delivery or cancel anytime.</span>
-          </span>
-          <span class="plan-price" id="sub-price">$0.00<small>/ delivery</small></span>
-        </label>
-
-        <label class="plan-opt">
-          <input type="radio" name="plan" value="once">
-          <span class="radio" aria-hidden="true"></span>
-          <span>
+        <div class="plan-opt" style="align-items:center">
+          <span style="flex:1;min-width:0">
             <span class="plan-label">One-time purchase</span>
-            <span class="plan-sub">We’ll send this order once.</span>
+            <span class="plan-sub" id="sub-sub">Checkout, shipping and payment are handled securely in the WIN shop.</span>
           </span>
           <span class="plan-price" id="once-price">$0.00<small>once</small></span>
-        </label>
-
-        <div class="plan-extra" data-freq-wrap>
-          <select class="select" data-freq aria-label="Delivery frequency">
-            <option value="30">Deliver every 30 days</option>
-            <option value="45" selected>Deliver every 45 days</option>
-            <option value="60">Deliver every 60 days</option>
-          </select>
-          <span class="qty-lg">
-            <button data-dec-lg aria-label="Decrease quantity">−</button>
-            <span data-qty>1</span>
-            <button data-inc-lg aria-label="Increase quantity">+</button>
-          </span>
         </div>
 
         <div class="pdp-buy">
-          <button class="btn btn--gold btn--block" data-pdp-add>Add to cart — <span data-dynamic-price>$0.00</span> <span class="arrow">→</span></button>
+          <a class="btn btn--gold btn--block" id="pdp-buy-link" data-pdp-add href="#">Buy in the WIN shop — <span id="pdp-buy-price">$0.00</span> <span class="arrow">→</span></a>
           <div class="pdp-reassure">
             <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Free US shipping $49+</span>
-            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Cancel refills anytime</span>
-            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Demo checkout</span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Payments by Wix Payments / PayPal</span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Secure checkout on winnutrition.us</span>
           </div>
         </div>
       </div>
 
-      <!-- accordions -->
+            <!-- accordions -->
       <div class="acc">
         <div class="acc-item">
           <button class="acc-btn" aria-expanded="true" aria-controls="acc-high">
@@ -193,8 +164,8 @@
 
 <script>window.WIN_PRODUCT_ID = "nuked-sleep"; window.WIN_STATIC_SCHEMA = true;</script>
 <script type="module">
-import { PRODUCTS, PRODUCT_ORDER } from "/assets/js/products.js";
-import { money, addLine, toast, openDrawer } from "/assets/js/store.js";
+import { PRODUCTS, PRODUCT_ORDER, WIX, buyUrl } from "/assets/js/products.js";
+import { money } from "/assets/js/store.js";
 
 const id = window.WIN_PRODUCT_ID || new URLSearchParams(location.search).get("id") || PRODUCT_ORDER[0];
 const p = PRODUCTS[id] || PRODUCTS[PRODUCT_ORDER[0]];
@@ -228,15 +199,10 @@ document.getElementById("pdp-rating").innerHTML =
   `<span class="stars" aria-label="${p.rating.value} out of 5">${stars}</span>
    <span>${p.rating.value} · ${p.rating.count} verified reviews</span>`;
 
-document.getElementById("sub-price").innerHTML = `${money(p.subscriptionPrice)}<small>/ delivery</small>`;
 document.getElementById("once-price").innerHTML = `${money(p.price)}<small>once</small>`;
-document.getElementById("sub-sub").textContent =
-  `${money(p.subscriptionPrice)} per refill every 45 days. Skip a delivery or cancel anytime.`;
-/* bundles are not "a single tub" — the one-time line has to say so */
-if (p.included) {
-  const onceSub = document.querySelector('input[name=plan][value=once]').closest(".plan-opt").querySelector(".plan-sub");
-  if (onceSub) onceSub.textContent = `We’ll send both products together once.`;
-}
+document.getElementById("sub-sub").textContent = p.included
+  ? "Both products ship together. Checkout, shipping and payment are handled securely in the WIN shop."
+  : "Checkout, shipping and payment are handled securely in the WIN shop.";
 
 document.getElementById("pdp-highlights").innerHTML =
   `<ul>${p.highlights.map((h) => `<li>${h}</li>`).join("")}</ul>
@@ -366,52 +332,31 @@ main.addEventListener("keydown", (e) => {
 const mqPhone = matchMedia("(max-width: 760px)");
 go(mqPhone.matches ? 0 : (formulaIndex >= 0 ? formulaIndex : 0));
 
-/* --- plan scope wiring --- */
+/* --- Wix handoff wiring (the shop is Wix Stores on winnutrition.us) --- */
 const scope = document.getElementById("plan-scope");
 scope.dataset.pageOwned = "1";
 scope.dataset.id = p.id;
 scope.dataset.name = p.name;
 scope.dataset.price = p.price;
-const freqWrap = scope.querySelector("[data-freq-wrap]");
-const freqSel = scope.querySelector("[data-freq]");
-const qtyEl = scope.querySelector("[data-qty]");
-const dyn = scope.querySelector("[data-dynamic-price]");
-let qty = 1;
-function sync() {
-  const plan = scope.querySelector("input[name=plan]:checked").value;
-  freqWrap.hidden = plan !== "sub";
-  const unit = plan === "sub" ? p.subscriptionPrice : p.price;
-  dyn.textContent = money(unit * qty);
-  const bb = document.getElementById("bb-price");
-  if (bb) bb.textContent = money(unit * qty);
-  if (freqSel.value) {
-    const lbl = { 30: "30 days", 45: "45 days", 60: "60 days" }[freqSel.value];
-    const narrow = matchMedia("(max-width: 760px)").matches;
-    document.getElementById("sub-sub").textContent = narrow
-      ? `Every ${lbl}. Skip or cancel anytime.`
-      : `${money(p.subscriptionPrice)} per refill every ${lbl}. Skip a delivery or cancel anytime.`;
-  }
+const buyLink = document.getElementById("pdp-buy-link");
+const buyPrice = document.getElementById("pdp-buy-price");
+buyLink.href = buyUrl(p.id);
+buyPrice.textContent = money(p.price);
+const bbAdd = document.getElementById("bb-add");
+bbAdd.textContent = "Buy in the WIN shop";
+document.getElementById("bb-name").textContent = p.name;
+document.getElementById("bb-price").textContent = money(p.price);
+function goBuy() {
+  document.dispatchEvent(new CustomEvent("win:event", { detail: { name: "add_to_cart", params: { currency: "USD", value: p.price, items: [{ item_id: p.id, item_name: p.name, price: p.price, quantity: 1 }] } } }));
+  window.location.href = buyUrl(p.id);
 }
-scope.querySelectorAll("input[name=plan]").forEach((r) => r.addEventListener("change", sync));
-freqSel.addEventListener("change", sync);
-scope.querySelector("[data-inc-lg]").addEventListener("click", () => { qty = Math.min(9, qty + 1); qtyEl.textContent = qty; sync(); });
-scope.querySelector("[data-dec-lg]").addEventListener("click", () => { qty = Math.max(1, qty - 1); qtyEl.textContent = qty; sync(); });
-sync();
+bbAdd.addEventListener("click", goBuy);
+if (p.included && WIX.buy[p.id] === WIX.shop) {
+  document.querySelector(".pdp-reassure").insertAdjacentHTML("beforeend",
+    "<span style=\"font-size:11px\">Bundle sold as the two products separately on the Wix shop</span>");
+}
 
 document.dispatchEvent(new CustomEvent("win:event", { detail: { name: "view_item", params: { currency: "USD", value: p.price, items: [{ item_id: p.id, item_name: p.name, price: p.price }] } } }));
-
-document.getElementById("bb-name").textContent = p.name;
-
-function addFromPage() {
-  const plan = scope.querySelector("input[name=plan]:checked").value;
-  addLine(p.id, plan, freqSel.value, qty);
-  const cc = document.querySelector(".cart-count");
-  cc?.classList.add("bump"); setTimeout(() => cc?.classList.remove("bump"), 420);
-  toast(`${p.name} added`);
-  openDrawer();
-}
-scope.querySelector("[data-pdp-add]").addEventListener("click", addFromPage);
-document.getElementById("bb-add").addEventListener("click", addFromPage);
 </script>
 <script type="module" src="/assets/js/store.js"></script>
 </body>

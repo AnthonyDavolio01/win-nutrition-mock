@@ -1,6 +1,6 @@
 /* WIN Nutrition — catalogue.
    Prices are the live winnutrition.us prices captured 2026-12-09.
-   Subscription = 15% off, auto-ship (decision 2026-12-12).
+   Wix Stores sells one-time purchases only (Wix subscription plans are not configured on the products).
    TODO(Owen): the rating counts below are demo figures. Replace them with real
    review counts from the live store before launch; Product schema omits
    aggregateRating until they are confirmed. */
@@ -142,7 +142,7 @@ export const PRODUCTS = {
       "Nuked Sleep Support — 30 capsules of GABA + magnesium + melatonin",
       "Saves $10 versus buying both separately",
       "Each product has its own supplement facts label",
-      "Refills save 15% — $42.48 per refill instead of $49.98"
+      "Sold as two products in the WIN Nutrition shop"
     ],
     panel: [
       ["Crashout Energy", "1 tub · 25 servings", "†"],
@@ -157,7 +157,7 @@ export const PRODUCTS = {
     ingredients: "Both tubs ship together, each labelled with its own supplement facts panel.",
     faqs: [
       ["Do I save money?", "Yes. The pair costs $49.98 instead of $59.98, so you save $10."],
-      ["Does it count as one subscription?", "Yes. Both products arrive together for $42.48 per refill — 15% off the one-time price. You choose how often."],
+      ["How do I order the bundle?", "Add both Crashout Energy and Nuked Sleep Support to your cart from the WIN Nutrition shop. Free US shipping applies to orders of $49 or more."],
       ["Can I swap one of them?", "The bundle always includes one of each. To order a different combination, add the products separately."],
       ["Does it ship free?", "Yes. The bundle is $49.98 and free US shipping starts at $49, so the bundle always ships free."]
     ]
@@ -165,3 +165,20 @@ export const PRODUCTS = {
 };
 
 export const PRODUCT_ORDER = ["crashout-energy", "nuked-sleep", "day-night-bundle"];
+
+/* Wix Stores handoff — the live shop stays on winnutrition.us (Wix Stores).
+   Every Buy button sends the shopper to the matching Wix product page, where
+   Wix's own cart + checkout takes over. `day-night-bundle` has no Wix product,
+   so its button lands on the Wix shop page (both products visible there). */
+export const WIX = {
+  store: "https://shop.winnutrition.us/",
+  shop:  "https://shop.winnutrition.us/shop-products",
+  cart:  "https://shop.winnutrition.us/cart-page",
+  buy: {
+    "crashout-energy":  "https://shop.winnutrition.us/product-page/crashout-energy",
+    "nuked-sleep":      "https://shop.winnutrition.us/product-page/nuked-sleep-support",
+    "day-night-bundle": "https://shop.winnutrition.us/shop-products"
+  }
+};
+export function buyUrl(id) { return WIX.buy[id] || WIX.shop; }
+

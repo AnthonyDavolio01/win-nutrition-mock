@@ -1,7 +1,7 @@
 /* WIN Nutrition — shared storefront behaviour
    Cart, drawer, subscription plans, gallery, accordions, newsletter. No framework. */
 
-import { PRODUCTS } from "./products.js";
+import { PRODUCTS, WIX, buyUrl } from "./products.js";
 
 const KEY = "win.cart.v1";
 const money = (n) => "$" + n.toFixed(2);
@@ -87,7 +87,7 @@ function buildDrawer() {
     <div class="drawer-body"></div>
     <div class="drawer-foot">
       <div class="drawer-sub"><span>Subtotal</span><b data-subtotal>$0.00</b></div>
-      <a class="btn btn--gold btn--block" href="/checkout.html">Checkout <span class="arrow">→</span></a>
+      <a class="btn btn--gold btn--block" href="https://shop.winnutrition.us/cart-page">Checkout <span class="arrow">→</span></a>
       <p class="drawer-note">Free US shipping on $49+</p>
     </div>`;
   document.body.append(mask, d);
@@ -148,22 +148,22 @@ document.addEventListener("click", (e) => {
   if (t.dataset.rm) { remove(t.dataset.rm); toast("Removed from cart"); }
   renderDrawer();
 });
-document.querySelectorAll("[data-open-cart]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); openDrawer(); }));
+document.querySelectorAll("[data-open-cart]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); window.location.href = WIX.cart; }));
 
-/* ---------------- add to cart buttons (product cards) ---------------- */
+/* ---------------- add to cart buttons (product cards) ----------------
+   WIX MODE: the shop lives on winnutrition.us (Wix Stores). A "buy" click
+   hands off to the matching Wix product page, where Wix's own cart and
+   checkout take over. No local cart, no drawer. */
 document.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-quick-add]");
   if (!btn) return;
   e.preventDefault();
   const id = btn.dataset.quickAdd;
-  const scope = btn.closest("[data-plan-scope]");
-  const plan = scope?.querySelector("[data-quick-sub]")?.checked ? "sub" : "once";
-  const freq = scope?.querySelector("[data-quick-sub]")?.checked ? "30" : "45";
-  addLine(id, plan, freq, 1);
-  const cc = document.querySelector(".cart-count");
-  cc?.classList.add("bump"); setTimeout(() => cc?.classList.remove("bump"), 420);
-  toast(`${PRODUCTS[id].name} added`);
-  openDrawer();
+  document.dispatchEvent(new CustomEvent("win:event", {
+    detail: { name: "add_to_cart", params: { currency: "USD", value: PRODUCTS[id]?.price || 0,
+      items: [{ item_id: id, item_name: PRODUCTS[id]?.name || id, price: PRODUCTS[id]?.price || 0, quantity: 1 }] } }
+  }));
+  window.location.href = buyUrl(id);
 });
 
 /* ---------------- PDP buy box -------------------------------------------------
@@ -246,17 +246,24 @@ document.querySelectorAll(".acc-btn").forEach((btn) => {
 });
 
 /* ---------------- newsletter / forms ---------------- */
-document.querySelectorAll("[data-form]").forEach((f) => {
-  f.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const email = f.querySelector("input[type=email]");
-    if (email && !email.checkValidity()) { email.focus(); return; }
-    const ok = f.querySelector("[data-form-ok]");
-    if (ok) { ok.hidden = false; }
-    const btn = f.querySelector("button[type=submit]");
-    if (btn) { btn.textContent = "Preview complete"; btn.disabled = true; }
-    if (email) email.value = "";
-    toast("Demo only. Nothing was sent.");
+import("./forms.js").then(({ submitForm }) => {
+  document.querySelectorAll("[data-form]").forEach((f) => {
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = f.querySelector("input[type=email]");
+      if (email && !email.checkValidity()) { email.focus(); return; }
+      const data = {};
+      f.querySelectorAll("input[name], select[name], textarea[name]").forEach((el) => { data[el.name] = el.value; });
+      data.page = location.pathname;
+      const btn = f.querySelector("button[type=submit]");
+      if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = "Sending…"; }
+      const res = await submitForm(f, data);
+      const ok = f.querySelector("[data-form-ok]");
+      if (ok) { ok.hidden = false; }
+      if (btn) { btn.textContent = btn.dataset.label || btn.textContent; btn.disabled = true; }
+      if (email) email.value = "";
+      toast(res.ok ? "Sent. Thanks — we’ll be in touch." : "Couldn’t send. Email support@media.win instead.");
+    });
   });
 });
 

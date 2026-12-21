@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- staging sitemap. Product URLs are now static paths (/crashout-energy/) instead of ?id= -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://upregulator.com/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://upregulator.com/shop.html</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://upregulator.com/crashout-energy/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://upregulator.com/nuked-sleep/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://upregulator.com/day-night-bundle/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://upregulator.com/crashout-energy-ingredients/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://upregulator.com/crashout-energy-caffeine/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://upregulator.com/crashout-energy-vs-crashout/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://upregulator.com/owen-shroyer/</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://upregulator.com/about.html</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://upregulator.com/support.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://www.winnutrition.us/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://www.winnutrition.us/shop.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://www.winnutrition.us/crashout-energy/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://www.winnutrition.us/nuked-sleep/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://www.winnutrition.us/day-night-bundle/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://www.winnutrition.us/crashout-energy-ingredients/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://www.winnutrition.us/crashout-energy-caffeine/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://www.winnutrition.us/crashout-energy-vs-crashout/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://www.winnutrition.us/owen-shroyer/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://www.winnutrition.us/about.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://www.winnutrition.us/support.html</loc><changefreq>weekly</changefreq></url>
 </urlset>
