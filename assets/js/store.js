@@ -87,7 +87,7 @@ function buildDrawer() {
     <div class="drawer-body"></div>
     <div class="drawer-foot">
       <div class="drawer-sub"><span>Subtotal</span><b data-subtotal>$0.00</b></div>
-      <a class="btn btn--gold btn--block" href="https://shop.winnutrition.us/cart-page">Checkout <span class="arrow">→</span></a>
+      <a class="btn btn--gold btn--block" href="https://www.winnutrition.us/cart-page">Checkout <span class="arrow">→</span></a>
       <p class="drawer-note">Free US shipping on $49+</p>
     </div>`;
   document.body.append(mask, d);

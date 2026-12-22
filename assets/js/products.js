@@ -171,13 +171,13 @@ export const PRODUCT_ORDER = ["crashout-energy", "nuked-sleep", "day-night-bundl
    Wix's own cart + checkout takes over. `day-night-bundle` has no Wix product,
    so its button lands on the Wix shop page (both products visible there). */
 export const WIX = {
-  store: "https://shop.winnutrition.us/",
-  shop:  "https://shop.winnutrition.us/shop-products",
-  cart:  "https://shop.winnutrition.us/cart-page",
+  store: "https://www.winnutrition.us/",
+  shop:  "https://www.winnutrition.us/shop-products",
+  cart:  "https://www.winnutrition.us/cart-page",
   buy: {
-    "crashout-energy":  "https://shop.winnutrition.us/product-page/crashout-energy",
-    "nuked-sleep":      "https://shop.winnutrition.us/product-page/nuked-sleep-support",
-    "day-night-bundle": "https://shop.winnutrition.us/shop-products"
+    "crashout-energy":  "https://www.winnutrition.us/product-page/crashout-energy",
+    "nuked-sleep":      "https://www.winnutrition.us/product-page/nuked-sleep-support",
+    "day-night-bundle": "https://www.winnutrition.us/shop-products"
   }
 };
 export function buyUrl(id) { return WIX.buy[id] || WIX.shop; }
