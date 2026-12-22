@@ -6,10 +6,10 @@ to the matching Wix page.
 
 ## How the handoff works
 - Every "Buy" button on the static pages points to the matching Wix product page:
-  - Crashout Energy  → https://shop.winnutrition.us/product-page/crashout-energy
-  - Nuked Sleep      → https://shop.winnutrition.us/product-page/nuked-sleep-support
-  - Day & Night Bundle → https://shop.winnutrition.us/shop-products (Wix has no bundle SKU; shopper adds both)
-- The nav Cart button → https://shop.winnutrition.us/cart-page (Wix's cart)
+  - Crashout Energy  → https://www.winnutrition.us/product-page/crashout-energy
+  - Nuked Sleep      → https://www.winnutrition.us/product-page/nuked-sleep-support
+  - Day & Night Bundle → https://www.winnutrition.us/shop-products (Wix has no bundle SKU; shopper adds both)
+- The nav Cart button → https://www.winnutrition.us/cart-page (Wix's cart)
 - `checkout.html` is a redirect to the Wix cart page (kept so old links don't 404).
 - Wix sells one-time purchases only: Wix subscription plans are not configured on the
   products (`subscriptionPlans.list = []`). The static subscription UI was removed.
@@ -27,7 +27,7 @@ button breaks. Two domains, one site:
 | Address | Serves | DNS |
 |---|---|---|
 | www.winnutrition.us (apex → www) | static site, GitHub Pages | A @ → 185.199.108–111.153; CNAME www → anthonydavolio01.github.io |
-| shop.winnutrition.us | the Wix Stores site (all product pages, cart, checkout) | Wix manages it automatically as a subdomain of the same Wix domain |
+| shop.winnutrition.us | the Wix Stores site (planned; NOT connected yet — buy links currently use www.winnutrition.us Wix paths) | Wix subdomain — pending Owen |
 
 Wix support article: "Connecting a Subdomain to a Site in Your Wix Account" —
 if the main domain is on Wix name servers, they add the subdomain CNAME for you.
